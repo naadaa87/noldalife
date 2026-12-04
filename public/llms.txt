@@ -5,99 +5,99 @@
 놀다(NOLDA)는 주식회사 블랭크가 운영하는 한국어 웹 게임 플랫폼입니다. 파티·모임·술자리·가족 모임·단체 행사에서 할 게임 69가지의 규칙과 진행 화면, 랜덤 도구(사다리타기·룰렛·제비뽑기 등), TV에 띄우고 각자 폰으로 참여하는 방 게임, 혼자 하는 기록 게임을 제공합니다. 모든 기능은 무료이고 앱 설치 없이 브라우저에서 쓰며, 기본 벌칙은 술이 없는 미션입니다. 영어·중국어(간체)·일본어 안내 페이지가 있습니다.
 
 ## 주요 페이지
-- [게임 찾기](/games): 인원·관계·분위기로 고르는 게임 목록
-- [모임 플래너](/planner): 모임 종류·인원·시간으로 진행표 만들기
-- [단체 행사 예약](/book): 송년회·워크숍·MT 게임 진행 상담 신청
-- [TV로 같이하기](/room): 큰 화면 + 각자 폰 방 게임 8종
-- [혼자 놀기](/solo): 반응속도·기억력 기록 게임
-- [랜덤 도구](/tools), [벌칙 룰렛](/penalty), [커뮤니티](/community), [랭킹](/rank), [등급·포인트·뱃지](/level), [놀다 소개](/about)
-- 외국어: [English](/en/), [简体中文](/zh/), [日本語](/ja/), [Korean drinking games](/en/korean-drinking-games)
+- [게임 찾기](https://noldalife.naadaa87.workers.dev/games): 인원·관계·분위기로 고르는 게임 목록
+- [모임 플래너](https://noldalife.naadaa87.workers.dev/planner): 모임 종류·인원·시간으로 진행표 만들기
+- [단체 행사 예약](https://noldalife.naadaa87.workers.dev/book): 송년회·워크숍·MT 게임 진행 상담 신청
+- [TV로 같이하기](https://noldalife.naadaa87.workers.dev/room): 큰 화면 + 각자 폰 방 게임 8종
+- [혼자 놀기](https://noldalife.naadaa87.workers.dev/solo): 반응속도·기억력 기록 게임
+- [랜덤 도구](https://noldalife.naadaa87.workers.dev/tools), [벌칙 룰렛](https://noldalife.naadaa87.workers.dev/penalty), [커뮤니티](https://noldalife.naadaa87.workers.dev/community), [랭킹](https://noldalife.naadaa87.workers.dev/rank), [등급·포인트·뱃지](https://noldalife.naadaa87.workers.dev/level), [놀다 소개](https://noldalife.naadaa87.workers.dev/about)
+- 외국어: [English](https://noldalife.naadaa87.workers.dev/en/), [简体中文](https://noldalife.naadaa87.workers.dev/zh/), [日本語](https://noldalife.naadaa87.workers.dev/ja/), [Korean drinking games](https://noldalife.naadaa87.workers.dev/en/korean-drinking-games)
 
 ## 게임 규칙
-- [사다리타기](/games/ladder): 당번·순서·메뉴를 공평하게 정하는 고전 (2~30명, 랜덤·복불복)
-- [룰렛 돌리기](/games/roulette): 항목을 적고 돌리면 하나가 걸리는 돌림판 (2~20명, 랜덤·복불복)
-- [제비뽑기·폭탄 돌리기](/games/pick): 한 장씩 뽑거나, 폰을 돌리다 터지면 걸리는 복불복 (2~30명, 랜덤·복불복)
-- [손가락 터치 뽑기](/games/finger): 모두 화면에 손가락을 올리면 한 명이 뽑혀요 (2~10명, 랜덤·복불복)
-- [병 돌리기](/games/bottle): 화면 속 병이 가리키는 사람이 다음 차례 (3~12명, 랜덤·복불복)
-- [팀 나누기](/games/team): 인원수에 맞춰 팀을 고르게 나눠요 (4~60명, 랜덤·복불복)
-- [순서 정하기](/games/order): 발표·노래·게임 순서를 무작위로 (2~40명, 랜덤·복불복)
-- [진실 or 미션](/games/truth-or-mission): 진실한 대답이냐, 엉뚱한 미션이냐 (3~10명, 토크·질문)
-- [밸런스게임](/games/balance): 둘 중 하나만 골라야 한다면? (2~20명, 토크·질문)
-- [해 본 사람 손!](/games/never): “이거 해 본 사람?” 손 드는 고백 게임 (3~12명, 토크·질문)
-- [첫 만남 질문](/games/first-meet): 어색한 첫 10분을 풀어 주는 질문 카드 (2~20명, 토크·질문)
-- [커플 문답](/games/couple): 서로의 답을 맞히는 둘만의 질문 (2명, 토크·질문)
-- [칭찬 릴레이](/games/praise): 송년회·송별회 마무리에 딱 좋은 칭찬 돌리기 (4~20명, 토크·질문)
-- [베스킨라빈스31](/games/br31): 숫자를 1~3개씩 부르다 31을 말하면 진다 (2~10명, 순발력·구호)
-- [369 게임](/games/369): 3·6·9가 들어간 숫자에서는 박수 (3~15명, 순발력·구호)
-- [초성 게임](/games/chosung): ㄸㅂㅇ? 초성만 보고 먼저 외치기 (1~20명, 순발력·구호)
-- [금지어 게임](/games/forbidden): “외래어 금지”처럼 정한 말을 하면 걸린다 (3~15명, 순발력·구호)
-- [몸짓 스피드 퀴즈](/games/gesture): 말 없이 몸짓만으로 설명하는 팀 대결 (4~30명, 순발력·구호)
-- [눈치 게임](/games/nunchi): 눈치껏 숫자를 외치되 겹치면 아웃 (5~20명, 순발력·구호)
-- [다섯 손가락 접기](/games/fold): “~해 본 사람 접어!” 다섯 개 다 접으면 진다 (3~10명, 순발력·구호)
-- [이미지 게임](/games/image): “우리 중에 제일 먼저 결혼할 것 같은 사람은?” (4~15명, 순발력·구호)
-- [라이어 게임](/games/liar): 제시어를 모르는 한 사람을 찾아라 (3~12명, 추리·심리)
-- [마피아 게임](/games/mafia): 밤에는 마피아가, 낮에는 시민이 움직인다 (6~16명, 추리·심리)
-- [스파이 게임](/games/spy): 모두 같은 장소에 있는데 한 명만 모른다 (4~10명, 추리·심리)
-- [텔레파시 게임](/games/telepathy): 같은 주제, 같은 답을 쓴 사람끼리 통했다 (3~12명, 추리·심리)
-- [놀다 퀴즈쇼](/games/quiz-show): 큰 화면에 문제, 각자 폰은 버튼 (1~20명, 퀴즈·대결)
-- [우리끼리 퀴즈](/games/our-quiz): 우리만 맞힐 수 있는 문제로 여는 퀴즈쇼 (2~20명, 퀴즈·대결)
-- [노래 제목 초성 퀴즈](/games/song-chosung): 초성만 보고 노래 제목 맞히기 (2~20명, 퀴즈·대결)
-- [그림 릴레이](/games/relay): 문장 → 그림 → 문장, 돌고 나면 엉뚱해진다 (3~15명, 그림·표현)
-- [주인공 퀴즈](/games/star-quiz): 오늘의 주인공을 누가 제일 잘 알까 (2~15명, 주인공·이벤트)
-- [연말 시상식](/games/awards): 분위기 메이커상부터 올해의 대상까지 투표로 (4~15명, 주인공·이벤트)
-- [행운 번호 추첨](/games/lucky-draw): 1번부터 300번까지, 큰 화면에 번호를 하나씩 (5~300명, 랜덤·복불복)
-- [가위바위보 왕](/games/rps-king): 화면과 전원이 동시에 가위바위보, 마지막 한 명까지 (10~300명, 랜덤·복불복)
-- [빙고](/games/bingo): 각자 폰에 빙고판, 한 폰은 번호 부르기 (2~100명, 랜덤·복불복)
-- [사람 빙고](/games/people-bingo): 조건에 맞는 사람을 찾아다니며 이름을 채우는 첫 만남 게임 (8~100명, 토크·질문)
-- [공통점 찾기](/games/common-ground): 3분 안에 우리 조만의 공통점 다섯 개 (6~60명, 토크·질문)
-- [자리 바꾸기](/games/seat-swap): “오늘 아침 먹은 사람!” 해당되면 일어나 자리 바꾸기 (8~40명, 순발력·구호)
-- [이구동성](/games/four-shout): 네 명이 한 글자씩 동시에 외치면, 무슨 단어일까 (6~40명, 순발력·구호)
-- [고요 속의 외침](/games/silent-shout): 음악 소리에 묻힌 말을 입 모양으로 이어 전달 (4~20명, 순발력·구호)
-- [OX 퀴즈](/games/ox-quiz): 맞으면 O, 틀리면 X. 마지막까지 살아남기 (5~300명, 퀴즈·대결)
-- [스피드 퀴즈](/games/speed-quiz): 제시어를 말로 설명하고 팀이 맞히는 60초 승부 (4~40명, 퀴즈·대결)
-- [이마 퀴즈](/games/forehead): 폰을 이마에 대면, 나만 모르는 단어를 친구들이 설명 (2~10명, 퀴즈·대결)
-- [왕 게임](/games/king): 왕을 뽑고, 왕은 번호만 보고 명령 (4~10명, 랜덤·복불복)
-- [진실 둘 거짓 하나](/games/two-truths): 나에 대한 세 문장, 그중 하나는 거짓 (3~12명, 토크·질문)
-- [아파트 게임](/games/apt): 손을 층층이 쌓고, 부른 층수에 손이 걸린 사람이 당첨 (3~10명, 순발력·구호)
-- [딸기 게임](/games/strawberry): 박자에 맞춰 “딸기”를 한 번, 두 번, 세 번… (3~10명, 순발력·구호)
-- [바니바니](/games/bunny): 지목받으면 “바니바니”, 양옆은 “당근당근” (4~12명, 순발력·구호)
-- [더 게임 오브 데스](/games/death): 서로 가리킨 손가락을 숫자만큼 따라가 멈춘 사람이 당첨 (4~12명, 순발력·구호)
-- [지하철 게임](/games/subway): “몇 호선?” 박자에 맞춰 그 노선 역 이름 대기 (3~10명, 순발력·구호)
-- [제로 게임](/games/zero): 올라올 엄지 개수를 맞히면 손 하나 탈출 (3~8명, 순발력·구호)
-- [스무고개](/games/twenty-q): “예/아니오” 질문 스무 번 안에 정답 맞히기 (2~10명, 추리·심리)
-- [그림 퀴즈](/games/draw-quiz): 폰에 손가락으로 그리면 나머지가 맞히기 (3~12명, 그림·표현)
-- [끝말잇기](/games/word-chain): 앞 단어의 끝 글자로 시작하는 단어 잇기, 폭탄이 터지기 전에 (2~10명, 순발력·구호)
-- [텔레파시 테스트](/games/duo-sync): 같은 질문에 따로 답하고, 몇 개나 통했는지 확인 (2명, 토크·질문)
-- [너 나 알아?](/games/know-me): “내가 제일 좋아하는 음식은?” 상대가 나를 얼마나 아는지 (2~6명, 토크·질문)
-- [가족 대화 카드](/games/family-talk): “엄마가 내 나이였을 때는?” 평소 못 물어본 질문들 (2~8명, 토크·질문)
-- [넌센스·수수께끼](/games/riddle): “왕이 넘어지면?” 말장난 퀴즈와 옛 수수께끼 (2~20명, 퀴즈·대결)
-- [윷놀이](/games/yut): 윷가락이 없어도, 화면으로 던지는 도·개·걸·윷·모 (2~8명, 랜덤·복불복)
-- [반응속도 테스트](/games/reaction): 화면이 초록으로 바뀌는 순간 터치, 내 반응속도는 몇 ms? (1명, 혼자·기록 도전)
-- [1부터 25까지](/games/order25): 뒤섞인 숫자를 1부터 25까지 순서대로, 몇 초 걸릴까 (1명, 혼자·기록 도전)
-- [카드 짝 맞추기](/games/memory): 뒤집힌 카드 열여섯 장에서 같은 짝 여덟 쌍 찾기 (1명, 혼자·기록 도전)
-- [10초 맞추기](/games/timing10): 숫자가 사라진 타이머, 정확히 10.000초에 멈추기 (1명, 혼자·기록 도전)
-- [숫자 야구](/games/baseball): 숨겨진 세 자리 숫자를 스트라이크와 볼 힌트로 추리 (1명, 혼자·기록 도전)
-- [암산 60초](/games/math): 60초 동안 덧셈·뺄셈·곱셈 몇 문제나 풀까 (1명, 혼자·기록 도전)
-- [다른 색 찾기](/games/oddcolor): 똑같아 보이는 칸들 사이에서 색이 다른 하나 찾기 (1명, 혼자·기록 도전)
-- [색깔 글자](/games/stroop): “빨강”이라고 쓰인 파란 글자, 글자의 색은? (1명, 혼자·기록 도전)
-- [숫자 기억](/games/digits): 잠깐 보여 준 숫자를 그대로 입력, 몇 자리까지 외울까 (1명, 혼자·기록 도전)
-- [두더지 잡기](/games/mole): 30초 동안 튀어나오는 두더지를 몇 마리나 잡을까 (1명, 혼자·기록 도전)
-- [초성 타임어택](/games/chosung-solo): 60초 동안 초성만 보고 단어 맞히기 (1명, 혼자·기록 도전)
+- [사다리타기](https://noldalife.naadaa87.workers.dev/games/ladder): 당번·순서·메뉴를 공평하게 정하는 고전 (2~30명, 랜덤·복불복)
+- [룰렛 돌리기](https://noldalife.naadaa87.workers.dev/games/roulette): 항목을 적고 돌리면 하나가 걸리는 돌림판 (2~20명, 랜덤·복불복)
+- [제비뽑기·폭탄 돌리기](https://noldalife.naadaa87.workers.dev/games/pick): 한 장씩 뽑거나, 폰을 돌리다 터지면 걸리는 복불복 (2~30명, 랜덤·복불복)
+- [손가락 터치 뽑기](https://noldalife.naadaa87.workers.dev/games/finger): 모두 화면에 손가락을 올리면 한 명이 뽑혀요 (2~10명, 랜덤·복불복)
+- [병 돌리기](https://noldalife.naadaa87.workers.dev/games/bottle): 화면 속 병이 가리키는 사람이 다음 차례 (3~12명, 랜덤·복불복)
+- [팀 나누기](https://noldalife.naadaa87.workers.dev/games/team): 인원수에 맞춰 팀을 고르게 나눠요 (4~60명, 랜덤·복불복)
+- [순서 정하기](https://noldalife.naadaa87.workers.dev/games/order): 발표·노래·게임 순서를 무작위로 (2~40명, 랜덤·복불복)
+- [진실 or 미션](https://noldalife.naadaa87.workers.dev/games/truth-or-mission): 진실한 대답이냐, 엉뚱한 미션이냐 (3~10명, 토크·질문)
+- [밸런스게임](https://noldalife.naadaa87.workers.dev/games/balance): 둘 중 하나만 골라야 한다면? (2~20명, 토크·질문)
+- [해 본 사람 손!](https://noldalife.naadaa87.workers.dev/games/never): “이거 해 본 사람?” 손 드는 고백 게임 (3~12명, 토크·질문)
+- [첫 만남 질문](https://noldalife.naadaa87.workers.dev/games/first-meet): 어색한 첫 10분을 풀어 주는 질문 카드 (2~20명, 토크·질문)
+- [커플 문답](https://noldalife.naadaa87.workers.dev/games/couple): 서로의 답을 맞히는 둘만의 질문 (2명, 토크·질문)
+- [칭찬 릴레이](https://noldalife.naadaa87.workers.dev/games/praise): 송년회·송별회 마무리에 딱 좋은 칭찬 돌리기 (4~20명, 토크·질문)
+- [베스킨라빈스31](https://noldalife.naadaa87.workers.dev/games/br31): 숫자를 1~3개씩 부르다 31을 말하면 진다 (2~10명, 순발력·구호)
+- [369 게임](https://noldalife.naadaa87.workers.dev/games/369): 3·6·9가 들어간 숫자에서는 박수 (3~15명, 순발력·구호)
+- [초성 게임](https://noldalife.naadaa87.workers.dev/games/chosung): ㄸㅂㅇ? 초성만 보고 먼저 외치기 (1~20명, 순발력·구호)
+- [금지어 게임](https://noldalife.naadaa87.workers.dev/games/forbidden): “외래어 금지”처럼 정한 말을 하면 걸린다 (3~15명, 순발력·구호)
+- [몸짓 스피드 퀴즈](https://noldalife.naadaa87.workers.dev/games/gesture): 말 없이 몸짓만으로 설명하는 팀 대결 (4~30명, 순발력·구호)
+- [눈치 게임](https://noldalife.naadaa87.workers.dev/games/nunchi): 눈치껏 숫자를 외치되 겹치면 아웃 (5~20명, 순발력·구호)
+- [다섯 손가락 접기](https://noldalife.naadaa87.workers.dev/games/fold): “~해 본 사람 접어!” 다섯 개 다 접으면 진다 (3~10명, 순발력·구호)
+- [이미지 게임](https://noldalife.naadaa87.workers.dev/games/image): “우리 중에 제일 먼저 결혼할 것 같은 사람은?” (4~15명, 순발력·구호)
+- [라이어 게임](https://noldalife.naadaa87.workers.dev/games/liar): 제시어를 모르는 한 사람을 찾아라 (3~12명, 추리·심리)
+- [마피아 게임](https://noldalife.naadaa87.workers.dev/games/mafia): 밤에는 마피아가, 낮에는 시민이 움직인다 (6~16명, 추리·심리)
+- [스파이 게임](https://noldalife.naadaa87.workers.dev/games/spy): 모두 같은 장소에 있는데 한 명만 모른다 (4~10명, 추리·심리)
+- [텔레파시 게임](https://noldalife.naadaa87.workers.dev/games/telepathy): 같은 주제, 같은 답을 쓴 사람끼리 통했다 (3~12명, 추리·심리)
+- [놀다 퀴즈쇼](https://noldalife.naadaa87.workers.dev/games/quiz-show): 큰 화면에 문제, 각자 폰은 버튼 (1~20명, 퀴즈·대결)
+- [우리끼리 퀴즈](https://noldalife.naadaa87.workers.dev/games/our-quiz): 우리만 맞힐 수 있는 문제로 여는 퀴즈쇼 (2~20명, 퀴즈·대결)
+- [노래 제목 초성 퀴즈](https://noldalife.naadaa87.workers.dev/games/song-chosung): 초성만 보고 노래 제목 맞히기 (2~20명, 퀴즈·대결)
+- [그림 릴레이](https://noldalife.naadaa87.workers.dev/games/relay): 문장 → 그림 → 문장, 돌고 나면 엉뚱해진다 (3~15명, 그림·표현)
+- [주인공 퀴즈](https://noldalife.naadaa87.workers.dev/games/star-quiz): 오늘의 주인공을 누가 제일 잘 알까 (2~15명, 주인공·이벤트)
+- [연말 시상식](https://noldalife.naadaa87.workers.dev/games/awards): 분위기 메이커상부터 올해의 대상까지 투표로 (4~15명, 주인공·이벤트)
+- [행운 번호 추첨](https://noldalife.naadaa87.workers.dev/games/lucky-draw): 1번부터 300번까지, 큰 화면에 번호를 하나씩 (5~300명, 랜덤·복불복)
+- [가위바위보 왕](https://noldalife.naadaa87.workers.dev/games/rps-king): 화면과 전원이 동시에 가위바위보, 마지막 한 명까지 (10~300명, 랜덤·복불복)
+- [빙고](https://noldalife.naadaa87.workers.dev/games/bingo): 각자 폰에 빙고판, 한 폰은 번호 부르기 (2~100명, 랜덤·복불복)
+- [사람 빙고](https://noldalife.naadaa87.workers.dev/games/people-bingo): 조건에 맞는 사람을 찾아다니며 이름을 채우는 첫 만남 게임 (8~100명, 토크·질문)
+- [공통점 찾기](https://noldalife.naadaa87.workers.dev/games/common-ground): 3분 안에 우리 조만의 공통점 다섯 개 (6~60명, 토크·질문)
+- [자리 바꾸기](https://noldalife.naadaa87.workers.dev/games/seat-swap): “오늘 아침 먹은 사람!” 해당되면 일어나 자리 바꾸기 (8~40명, 순발력·구호)
+- [이구동성](https://noldalife.naadaa87.workers.dev/games/four-shout): 네 명이 한 글자씩 동시에 외치면, 무슨 단어일까 (6~40명, 순발력·구호)
+- [고요 속의 외침](https://noldalife.naadaa87.workers.dev/games/silent-shout): 음악 소리에 묻힌 말을 입 모양으로 이어 전달 (4~20명, 순발력·구호)
+- [OX 퀴즈](https://noldalife.naadaa87.workers.dev/games/ox-quiz): 맞으면 O, 틀리면 X. 마지막까지 살아남기 (5~300명, 퀴즈·대결)
+- [스피드 퀴즈](https://noldalife.naadaa87.workers.dev/games/speed-quiz): 제시어를 말로 설명하고 팀이 맞히는 60초 승부 (4~40명, 퀴즈·대결)
+- [이마 퀴즈](https://noldalife.naadaa87.workers.dev/games/forehead): 폰을 이마에 대면, 나만 모르는 단어를 친구들이 설명 (2~10명, 퀴즈·대결)
+- [왕 게임](https://noldalife.naadaa87.workers.dev/games/king): 왕을 뽑고, 왕은 번호만 보고 명령 (4~10명, 랜덤·복불복)
+- [진실 둘 거짓 하나](https://noldalife.naadaa87.workers.dev/games/two-truths): 나에 대한 세 문장, 그중 하나는 거짓 (3~12명, 토크·질문)
+- [아파트 게임](https://noldalife.naadaa87.workers.dev/games/apt): 손을 층층이 쌓고, 부른 층수에 손이 걸린 사람이 당첨 (3~10명, 순발력·구호)
+- [딸기 게임](https://noldalife.naadaa87.workers.dev/games/strawberry): 박자에 맞춰 “딸기”를 한 번, 두 번, 세 번… (3~10명, 순발력·구호)
+- [바니바니](https://noldalife.naadaa87.workers.dev/games/bunny): 지목받으면 “바니바니”, 양옆은 “당근당근” (4~12명, 순발력·구호)
+- [더 게임 오브 데스](https://noldalife.naadaa87.workers.dev/games/death): 서로 가리킨 손가락을 숫자만큼 따라가 멈춘 사람이 당첨 (4~12명, 순발력·구호)
+- [지하철 게임](https://noldalife.naadaa87.workers.dev/games/subway): “몇 호선?” 박자에 맞춰 그 노선 역 이름 대기 (3~10명, 순발력·구호)
+- [제로 게임](https://noldalife.naadaa87.workers.dev/games/zero): 올라올 엄지 개수를 맞히면 손 하나 탈출 (3~8명, 순발력·구호)
+- [스무고개](https://noldalife.naadaa87.workers.dev/games/twenty-q): “예/아니오” 질문 스무 번 안에 정답 맞히기 (2~10명, 추리·심리)
+- [그림 퀴즈](https://noldalife.naadaa87.workers.dev/games/draw-quiz): 폰에 손가락으로 그리면 나머지가 맞히기 (3~12명, 그림·표현)
+- [끝말잇기](https://noldalife.naadaa87.workers.dev/games/word-chain): 앞 단어의 끝 글자로 시작하는 단어 잇기, 폭탄이 터지기 전에 (2~10명, 순발력·구호)
+- [텔레파시 테스트](https://noldalife.naadaa87.workers.dev/games/duo-sync): 같은 질문에 따로 답하고, 몇 개나 통했는지 확인 (2명, 토크·질문)
+- [너 나 알아?](https://noldalife.naadaa87.workers.dev/games/know-me): “내가 제일 좋아하는 음식은?” 상대가 나를 얼마나 아는지 (2~6명, 토크·질문)
+- [가족 대화 카드](https://noldalife.naadaa87.workers.dev/games/family-talk): “엄마가 내 나이였을 때는?” 평소 못 물어본 질문들 (2~8명, 토크·질문)
+- [넌센스·수수께끼](https://noldalife.naadaa87.workers.dev/games/riddle): “왕이 넘어지면?” 말장난 퀴즈와 옛 수수께끼 (2~20명, 퀴즈·대결)
+- [윷놀이](https://noldalife.naadaa87.workers.dev/games/yut): 윷가락이 없어도, 화면으로 던지는 도·개·걸·윷·모 (2~8명, 랜덤·복불복)
+- [반응속도 테스트](https://noldalife.naadaa87.workers.dev/games/reaction): 화면이 초록으로 바뀌는 순간 터치, 내 반응속도는 몇 ms? (1명, 혼자·기록 도전)
+- [1부터 25까지](https://noldalife.naadaa87.workers.dev/games/order25): 뒤섞인 숫자를 1부터 25까지 순서대로, 몇 초 걸릴까 (1명, 혼자·기록 도전)
+- [카드 짝 맞추기](https://noldalife.naadaa87.workers.dev/games/memory): 뒤집힌 카드 열여섯 장에서 같은 짝 여덟 쌍 찾기 (1명, 혼자·기록 도전)
+- [10초 맞추기](https://noldalife.naadaa87.workers.dev/games/timing10): 숫자가 사라진 타이머, 정확히 10.000초에 멈추기 (1명, 혼자·기록 도전)
+- [숫자 야구](https://noldalife.naadaa87.workers.dev/games/baseball): 숨겨진 세 자리 숫자를 스트라이크와 볼 힌트로 추리 (1명, 혼자·기록 도전)
+- [암산 60초](https://noldalife.naadaa87.workers.dev/games/math): 60초 동안 덧셈·뺄셈·곱셈 몇 문제나 풀까 (1명, 혼자·기록 도전)
+- [다른 색 찾기](https://noldalife.naadaa87.workers.dev/games/oddcolor): 똑같아 보이는 칸들 사이에서 색이 다른 하나 찾기 (1명, 혼자·기록 도전)
+- [색깔 글자](https://noldalife.naadaa87.workers.dev/games/stroop): “빨강”이라고 쓰인 파란 글자, 글자의 색은? (1명, 혼자·기록 도전)
+- [숫자 기억](https://noldalife.naadaa87.workers.dev/games/digits): 잠깐 보여 준 숫자를 그대로 입력, 몇 자리까지 외울까 (1명, 혼자·기록 도전)
+- [두더지 잡기](https://noldalife.naadaa87.workers.dev/games/mole): 30초 동안 튀어나오는 두더지를 몇 마리나 잡을까 (1명, 혼자·기록 도전)
+- [초성 타임어택](https://noldalife.naadaa87.workers.dev/games/chosung-solo): 60초 동안 초성만 보고 단어 맞히기 (1명, 혼자·기록 도전)
 
 ## 상황별 가이드
-- [MT 게임 추천 — 10명 넘는 대학 MT에서 할 게임 순서](/guide/mt-games): 대학 MT·과 모임처럼 인원이 많을 때 시간대별로 어떤 게임을 하면 좋은지, 팀 나누기부터 밤 게임까지 순서대로 정리했어요.
-- [술 없는 회식 게임 — 송년회·워크숍 30분 진행안](/guide/work-party-games): 직급이 섞인 자리에서도 부담 없이 할 수 있는 회식·송년회 게임과 30분 진행 순서를 정리했어요.
-- [처음 만난 사이 아이스브레이킹 게임 6가지](/guide/icebreaking-games): 소개팅, 동호회 첫 모임, 소셜링처럼 서로 잘 모르는 사람들이 부담 없이 할 수 있는 아이스브레이킹 게임을 모았어요.
-- [생일파티 게임 — 주인공을 띄워 주는 순서](/guide/birthday-party-games): 생일파티·브라이덜 샤워·송별회처럼 주인공이 있는 모임에서 주인공을 중심으로 진행하는 게임을 정리했어요.
-- [둘이서 할 수 있는 게임 — 커플·친구 2인용](/guide/couple-games): 연인이나 친구 둘이서 집이나 카페에서 할 수 있는 2인용 게임을 모았어요.
-- [명절 가족 게임 — 아이부터 어른까지 다 같이](/guide/family-games): 설·추석처럼 어른과 아이가 함께 모이는 자리에서 할 수 있는 가족 게임을 모았어요.
-- [술게임 종류 총정리 — 규칙 한 줄 요약](/guide/drinking-games-list): 술자리에서 많이 하는 게임의 규칙을 한 줄씩 요약하고, 술 없이 하는 방법까지 정리했어요.
-- [파티룸에서 노는 법 — 입실부터 퇴실까지 게임 순서](/guide/party-room-games): 파티룸을 빌렸을 때 시간대별로 어떤 게임을 하면 좋은지, TV를 활용하는 방법까지 정리했어요.
-- [게스트하우스 파티 게임 — 처음 본 여행자끼리 금방 친해지는 순서](/guide/guesthouse-party-games): 처음 만난 여행자들이 모이는 게스트하우스 파티에서 어떤 게임을 어떤 순서로 하면 좋은지, 외국인 손님이 있을 때의 요령까지 정리했어요.
-- [동호회 정모 게임 — 처음 온 회원도 금방 섞이는 진행 순서](/guide/club-meetup-games): 러닝, 등산, 사진, 독서 같은 동호회 정모와 뒤풀이에서 새 회원이 어색하지 않게 섞이는 게임 순서를 정리했어요.
-- [카페에서 둘셋이 하는 게임 — 보드게임 없이 휴대폰 하나로](/guide/cafe-games): 보드게임이 없는 카페나 식당에서 2~4명이 조용히, 휴대폰 하나로 할 수 있는 게임을 정리했어요.
-- [송년회 게임 — 연말 시상식과 단체 레크리에이션 진행안](/guide/year-end-party-games): 회사·동호회·동창 송년회에서 한 시간 동안 할 수 있는 게임 순서와 연말 시상식, 경품 추첨 진행 방법을 정리했어요.
-- [단체 레크리에이션 게임 — 50명·100명 행사 진행법](/guide/group-recreation-games): 수련회, 체육대회, 기업 행사, 학교 행사처럼 50명 이상이 모인 자리에서 쓸 수 있는 단체 레크리에이션 게임과 진행 요령을 정리했어요.
-- [심심할 때 혼자 하는 게임 — 5분 두뇌·반응속도 게임 모음](/guide/solo-games): 기다리는 시간이나 자기 전 5분에 혼자 할 수 있는 반응속도, 기억력, 두뇌 게임과 기록 랭킹 쓰는 법을 정리했어요.
+- [MT 게임 추천 — 10명 넘는 대학 MT에서 할 게임 순서](https://noldalife.naadaa87.workers.dev/guide/mt-games): 대학 MT·과 모임처럼 인원이 많을 때 시간대별로 어떤 게임을 하면 좋은지, 팀 나누기부터 밤 게임까지 순서대로 정리했어요.
+- [술 없는 회식 게임 — 송년회·워크숍 30분 진행안](https://noldalife.naadaa87.workers.dev/guide/work-party-games): 직급이 섞인 자리에서도 부담 없이 할 수 있는 회식·송년회 게임과 30분 진행 순서를 정리했어요.
+- [처음 만난 사이 아이스브레이킹 게임 6가지](https://noldalife.naadaa87.workers.dev/guide/icebreaking-games): 소개팅, 동호회 첫 모임, 소셜링처럼 서로 잘 모르는 사람들이 부담 없이 할 수 있는 아이스브레이킹 게임을 모았어요.
+- [생일파티 게임 — 주인공을 띄워 주는 순서](https://noldalife.naadaa87.workers.dev/guide/birthday-party-games): 생일파티·브라이덜 샤워·송별회처럼 주인공이 있는 모임에서 주인공을 중심으로 진행하는 게임을 정리했어요.
+- [둘이서 할 수 있는 게임 — 커플·친구 2인용](https://noldalife.naadaa87.workers.dev/guide/couple-games): 연인이나 친구 둘이서 집이나 카페에서 할 수 있는 2인용 게임을 모았어요.
+- [명절 가족 게임 — 아이부터 어른까지 다 같이](https://noldalife.naadaa87.workers.dev/guide/family-games): 설·추석처럼 어른과 아이가 함께 모이는 자리에서 할 수 있는 가족 게임을 모았어요.
+- [술게임 종류 총정리 — 규칙 한 줄 요약](https://noldalife.naadaa87.workers.dev/guide/drinking-games-list): 술자리에서 많이 하는 게임의 규칙을 한 줄씩 요약하고, 술 없이 하는 방법까지 정리했어요.
+- [파티룸에서 노는 법 — 입실부터 퇴실까지 게임 순서](https://noldalife.naadaa87.workers.dev/guide/party-room-games): 파티룸을 빌렸을 때 시간대별로 어떤 게임을 하면 좋은지, TV를 활용하는 방법까지 정리했어요.
+- [게스트하우스 파티 게임 — 처음 본 여행자끼리 금방 친해지는 순서](https://noldalife.naadaa87.workers.dev/guide/guesthouse-party-games): 처음 만난 여행자들이 모이는 게스트하우스 파티에서 어떤 게임을 어떤 순서로 하면 좋은지, 외국인 손님이 있을 때의 요령까지 정리했어요.
+- [동호회 정모 게임 — 처음 온 회원도 금방 섞이는 진행 순서](https://noldalife.naadaa87.workers.dev/guide/club-meetup-games): 러닝, 등산, 사진, 독서 같은 동호회 정모와 뒤풀이에서 새 회원이 어색하지 않게 섞이는 게임 순서를 정리했어요.
+- [카페에서 둘셋이 하는 게임 — 보드게임 없이 휴대폰 하나로](https://noldalife.naadaa87.workers.dev/guide/cafe-games): 보드게임이 없는 카페나 식당에서 2~4명이 조용히, 휴대폰 하나로 할 수 있는 게임을 정리했어요.
+- [송년회 게임 — 연말 시상식과 단체 레크리에이션 진행안](https://noldalife.naadaa87.workers.dev/guide/year-end-party-games): 회사·동호회·동창 송년회에서 한 시간 동안 할 수 있는 게임 순서와 연말 시상식, 경품 추첨 진행 방법을 정리했어요.
+- [단체 레크리에이션 게임 — 50명·100명 행사 진행법](https://noldalife.naadaa87.workers.dev/guide/group-recreation-games): 수련회, 체육대회, 기업 행사, 학교 행사처럼 50명 이상이 모인 자리에서 쓸 수 있는 단체 레크리에이션 게임과 진행 요령을 정리했어요.
+- [심심할 때 혼자 하는 게임 — 5분 두뇌·반응속도 게임 모음](https://noldalife.naadaa87.workers.dev/guide/solo-games): 기다리는 시간이나 자기 전 5분에 혼자 할 수 있는 반응속도, 기억력, 두뇌 게임과 기록 랭킹 쓰는 법을 정리했어요.
 
-전체 규칙 본문: /llms-full.txt
+전체 규칙 본문: https://noldalife.naadaa87.workers.dev/llms-full.txt
