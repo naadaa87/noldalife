@@ -63,7 +63,7 @@ body.site { background: var(--cream); }
 .nhero-stats b { color: #fff; font-size: 18px; margin-right: 4px; }
 @media (min-width: 820px) {
   .nhero-panel { background-image: url('/img/nolda/hero-desktop.webp'); background-size: auto 100%; background-position: right bottom; min-height: 500px; padding: 64px 54px; }
-  .nhero-panel .copy { max-width: 46%; }
+  .nhero-panel .copy { max-width: 43%; }
   .nhero-panel .lead { max-width: 420px; }
 }
 @media (min-width: 1100px) { .nhero-panel { min-height: 540px; } }
