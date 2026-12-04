@@ -1,0 +1,17 @@
+{
+  "name": "noldalife",
+  "version": "2.0.0",
+  "private": true,
+  "description": "놀다 — 단체·소모임·커플·가족·혼자 게임 모음, 회원·포인트·커뮤니티",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "wrangler": "^4.0.0"
+  }
+}

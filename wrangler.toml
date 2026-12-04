@@ -1,0 +1,49 @@
+# 놀다 — Cloudflare Workers 설정
+# 처음 배포할 때 D1 데이터베이스(noldalife)가 자동으로 만들어집니다. database_id 는 비워 두세요.
+
+name = "noldalife"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+# 대시보드에서 넣은 값을 배포할 때 지우지 않도록
+keep_vars = true
+
+# 화면 파일(public 폴더). 없는 주소는 서버가 404.html 을 보여 줍니다.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+
+# 방 하나 = Durable Object 하나 (무료 요금제에서도 쓰는 SQLite 방식)
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "RoomDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RoomDO"]
+
+# 우리끼리 퀴즈, 판 기록, 공간 페이지, 파트너 신청, 의견, 이용 통계
+[[d1_databases]]
+binding = "DB"
+database_name = "noldalife"
+
+# 매일 새벽 4시(한국 시간)에 보관 기간이 지난 기록 정리
+[triggers]
+crons = ["0 19 * * *"]
+
+# ── 대시보드(Settings → Variables and Secrets)에 Secret 으로 넣는 값 ── 저장소에는 절대 적지 마세요.
+#   ADMIN_KEY             관리 화면 비밀번호 (꼭 넣기)
+#   GOOGLE_CLIENT_ID      구글 로그인을 쓸 때
+#   GOOGLE_CLIENT_SECRET
+#   KAKAO_REST_KEY        카카오 로그인을 쓸 때 (REST API 키)
+#   KAKAO_CLIENT_SECRET   카카오 콘솔에서 클라이언트 시크릿이 켜져 있으면 함께
+#   RESEND_API_KEY        비밀번호 재설정 메일을 보낼 때 (선택)
+#   MAIL_FROM             보내는 주소. 예: 놀다 <no-reply@내도메인>
+#   PW_ITERATIONS         비밀번호 암호화 반복 횟수(기본 100000). 무료 요금제에서 가입·로그인이 CPU 한도에 걸리면 50000 으로
+
+[vars]
+# 1 = 실제 속도. 테스트할 때만 0.1 같은 값으로 줄입니다.
+TIMING_SCALE = "1"
+
+[observability]
+enabled = true

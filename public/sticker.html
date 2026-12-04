@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>자리 QR 안내 카드 · 놀다</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fafaf8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/pan.css">
+<style>
+  .stk-tool { padding-block: 32px 24px; display: grid; gap: 16px; }
+  .stk-tool h1 { font-size: clamp(28px, 4vw, 38px); font-weight: 900; }
+  .stk-tool .lead { color: var(--ink-2); font-weight: 600; max-width: 44em; }
+  .stk-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto; gap: 10px; align-items: end; }
+  .stk-form .btn { min-height: 52px; }
+  @media (max-width: 760px) { .stk-form { grid-template-columns: 1fr; } }
+  .stk-url { font-size: 14px; color: var(--ink-2); margin-bottom: 12px; overflow-wrap: anywhere; }
+  .stk-empty { color: var(--muted); font-weight: 700; padding: 40px 0; }
+  .stk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 640px) { .stk-grid { grid-template-columns: 1fr; } }
+  .stk { background: #fff; border: 1.5px dashed #d5d4cf; border-radius: 10px; padding: 22px 22px 18px; display: grid; gap: 12px; justify-items: center; text-align: center; break-inside: avoid; }
+  .stk-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .stk-top .wm { font-size: 18px; }
+  .stk-room { font-size: 12px; font-weight: 800; color: var(--ink-2); background: var(--sunk); border-radius: 999px; padding: 3px 10px; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .stk h2 { font-family: var(--f-display); font-weight: 400; font-size: 34px; line-height: 1.1; color: var(--red); }
+  .stk-qr { width: 62%; max-width: 230px; aspect-ratio: 1; }
+  .stk-qr .qr { width: 100%; height: 100%; display: block; }
+  .stk-steps { display: grid; gap: 6px; text-align: left; font-size: 14px; font-weight: 700; color: var(--ink); }
+  .stk-steps li { display: flex; gap: 8px; align-items: center; }
+  .stk-steps b { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .stk-foot { font-size: 11.5px; color: var(--muted); font-weight: 600; line-height: 1.5; }
+  @media print {
+    @page { size: A4; margin: 10mm; }
+    body { background: #fff; }
+    .site-top, .stk-tool, .stk-url, .site-foot { display: none !important; }
+    .wrap { max-width: none; padding: 0; }
+    .stk-grid { grid-template-columns: 1fr 1fr; gap: 6mm; }
+    .stk { height: 132mm; padding: 7mm; border-color: #bbb; }
+    .stk-qr { width: 52mm; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<header class="site-top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="놀다 처음으로"><span class="wm"><b>판</b>깔아</span></a>
+    <nav class="site-nav" aria-label="바로가기"><a href="/">처음으로</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="stk-tool">
+    <p class="eyebrow">공간 운영 도구</p>
+    <h1>자리 QR 안내물 만들기</h1>
+    <p class="lead">자리마다 고정 QR을 붙여 두면, 손님이 찍었을 때 그 자리 TV에 켜진 방으로 바로 들어가요. TV는 한 번만 <b>주소/tv?spot=자리코드</b>로 열어 두면 돼요. 아래에 자리 코드를 넣고 인쇄하면 A4 한 장에 안내 카드 4장이 나와요.</p>
+    <form class="stk-form" id="sticker-form" novalidate>
+      <div class="field"><label class="label" for="spot">자리 코드</label><input id="spot" class="input" maxlength="24" placeholder="예: S-0042-A" autocomplete="off"></div>
+      <div class="field"><label class="label" for="label">카드에 보일 이름</label><input id="label" class="input" maxlength="30" placeholder="예: 신촌 ○○ 파티룸 3번 방" autocomplete="off"></div>
+      <button class="btn dark" type="submit">미리 보기</button>
+      <button class="btn primary" type="button" id="print">인쇄하기</button>
+    </form>
+    <p class="err" id="sticker-err" role="alert"></p>
+  </section>
+  <section id="sheet"></section>
+</main>
+<footer class="site-foot"><div class="wrap"><span class="wm"><b>판</b>깔아</span><span>주식회사 블랭크 · spaceblank0100@gmail.com</span></div></footer>
+<script src="/js/sticker.js" defer></script>
+</body>
+</html>
