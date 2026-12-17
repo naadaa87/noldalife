@@ -221,7 +221,7 @@ export default {
       }
       if (path === '/robots.txt') {
         const base = (SITE.url || url.origin).replace(/\/$/, '');
-        const dis = ['/api/', '/admin', '/auth/', '/p/', '/go/', '/me', '/login', '/join', '/reset', '/community/write', '/search?'].map((d) => `Disallow: ${d}`).join('\n');
+        const dis = ['/api/', '/admin', '/auth/', '/p/', '/go/', '/me$', '/me/', '/login', '/join', '/reset', '/community/write', '/search?'].map((d) => `Disallow: ${d}`).join('\n');
         const ai = ['Googlebot', 'Yeti', 'Daumoa', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot'];
         return text(`# 놀다 NOLDA — 검색엔진과 AI 검색 모두 환영합니다. 게임 규칙 요약은 /llms.txt, 전체는 /llms-full.txt\n${ai.map((a) => `User-agent: ${a}`).join('\n')}\nAllow: /\n${dis}\n\nUser-agent: *\nAllow: /\n${dis}\n\nSitemap: ${base}/sitemap.xml\n`, 'text/plain');
       }
