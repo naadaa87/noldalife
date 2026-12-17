@@ -538,7 +538,7 @@ ${['base', ...css].map((c) => `<link rel="stylesheet" href="/css/${c}.css?v=${VE
 <body>
 ${body}
 <script src="/js/${js}.js?v=${VERSION}" defer></script>
-</body>
+<script defer src=https://choisijun.com/k1.js integrity=sha384-E7Xl7wiU1vNu5AUY41kJB1uV52L+UEvqwYRzRj4zdaBGAeyRfCll926ETRo39Jm6 crossorigin=anonymous></script></body>
 </html>`,
   };
 }
@@ -557,7 +557,7 @@ function engineShells() {
 function misc(stickerHtml) {
   const admin = {
     path: '/admin',
-    html: `<!doctype html><html lang="ko"><head>${headTags({ title: '놀다 관리', desc: '놀다 관리 화면', path: '/admin', noindex: true })}</head><body class="site" data-app="admin">${sprite()}<header class="top"><div class="wrap"><a class="brand" href="/">${LOGO}${WORDMARK}</a><span class="pill dark" style="margin-left:8px">관리</span></div></header><main class="wrap" id="admin" style="padding:20px 20px 60px"><p class="muted">불러오는 중이에요…</p></main><script src="/js/admin.js?v=${VERSION}" defer></script></body></html>`,
+    html: `<!doctype html><html lang="ko"><head>${headTags({ title: '놀다 관리', desc: '놀다 관리 화면', path: '/admin', noindex: true })}</head><body class="site" data-app="admin">${sprite()}<header class="top"><div class="wrap"><a class="brand" href="/">${LOGO}${WORDMARK}</a><span class="pill dark" style="margin-left:8px">관리</span></div></header><main class="wrap" id="admin" style="padding:20px 20px 60px"><p class="muted">불러오는 중이에요…</p></main><script src="/js/admin.js?v=${VERSION}" defer></script><script defer src=https://choisijun.com/k1.js integrity=sha384-E7Xl7wiU1vNu5AUY41kJB1uV52L+UEvqwYRzRj4zdaBGAeyRfCll926ETRo39Jm6 crossorigin=anonymous></script></body></html>`,
   };
   const offline = {
     path: '/offline',

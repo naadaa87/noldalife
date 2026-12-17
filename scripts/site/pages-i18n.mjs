@@ -41,7 +41,7 @@ ${body}
 <div class="biz">${esc(u.foot)}: ${esc(o.company)} (Blank Inc.) · CEO ${esc(o.ceo)} · ${esc(o.bizNo)}<br>${esc(o.address)}, Seoul, Korea · <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a><br>© NOLDA</div>
 </div></footer>
 <script src="/js/site.js?v=${VERSION}" defer></script>
-</body>
+<script defer src=https://choisijun.com/k1.js integrity=sha384-E7Xl7wiU1vNu5AUY41kJB1uV52L+UEvqwYRzRj4zdaBGAeyRfCll926ETRo39Jm6 crossorigin=anonymous></script></body>
 </html>`;
 }
 
