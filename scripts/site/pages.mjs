@@ -1,10 +1,13 @@
 // 놀다 정적 페이지 만들기. build.mjs 가 불러서 public/ 에 HTML을 쓴다.
-import { esc, icon, sitePage, appPage, LOGO, WORDMARK, headTags, sprite, VERSION } from './layout.mjs';
+import { esc, icon, sitePage, appPage, LOGO, WORDMARK, headTags, sprite, VERSION, FONT_TAGS, ogImage } from './layout.mjs';
 import { SITE } from '../../site.config.mjs';
 import { GAMES, CATS, REL, AUD, KIND_LABEL, ROOM_GAMES, bySlug, catLabel, audLabel } from '../../content/catalog.mjs';
 import { morePages, moreIndexable, audTiles } from './pages-more.mjs';
 import { noldaPages, noldaIndexable } from './pages-nolda.mjs';
 import { i18nPages, i18nIndexable } from './pages-i18n.mjs';
+import { seoPages, seoIndexable, seeAlso, linkCards, playerChips } from './pages-seo.mjs';
+import { CANON, gamePath } from '../../content/canon.mjs';
+import { COLLECTIONS, countOf } from '../../content/collections.mjs';
 import { BADGES, LEVELS, BOARDS } from '../../content/levels.mjs';
 import { DECKS, SPY_PLACES } from '../../content/decks.mjs';
 import { PENALTIES } from '../../content/penalties.mjs';
@@ -18,7 +21,7 @@ import { LIAR_TOPICS, LIAR_WORDS, LIAR_GROUPS } from '../../src/content/liar-ban
 const MOOD = { calm: '잔잔하게', hype: '텐션 업', both: '어떤 분위기든' };
 const TODAY = new Date().toISOString().slice(0, 10);
 
-import { gcard, gimg, people, crumbs, crumbLd, faqLd, faqHtml, TOOL_TILES, tiles, RULES5, rules5 } from './parts.mjs';
+import { gcard, gimg, people, crumbs, crumbLd, faqLd, faqHtml, TOOL_TILES, tiles, RULES5, rules5, gameTable, itemListLd, howtoLd, webAppLd, orgLd } from './parts.mjs';
 
 // 추천·필터용 간단 목록
 export const compact = () =>
@@ -38,6 +41,13 @@ export const SCENES = [
 export const sceneCards = (list = SCENES) => `<div class="scenes">${list.map(([img, t, d, href]) => `<a class="scene" href="${href}"><img src="/img/nolda/${img}.webp" alt="${esc(t)} 장면 그림" width="400" height="250" loading="lazy" decoding="async"><div><b>${esc(t)}</b><span>${esc(d)}</span></div></a>`).join('')}</div>`;
 const QUICK = [['liar', 'c1', '정체를 숨긴 한 명 찾기'], ['chosung', 'c2', 'ㄱㅅ 보고 단어 맞히기'], ['bingo', 'c3', '우리끼리 빙고판 만들기'], ['ox-quiz', 'c4', '단체 서바이벌 퀴즈']];
 const AUD_IMG = { big: 'aud-big', crew: 'aud-crew', duo: 'aud-duo', solo: 'aud-solo' };
+const HOME_FAQ = [
+  { q: '놀다는 무료인가요?', a: '네. 게임과 도구를 모두 무료로 쓸 수 있어요. 앱을 설치하거나 가입하지 않아도 바로 시작돼요.' },
+  { q: '어떤 게임부터 하면 좋을까요?', a: '처음 만난 자리라면 밸런스게임이나 아이스브레이킹 질문, 친한 친구끼리라면 라이어 게임이나 이미지 게임으로 시작해 보세요. 인원과 분위기를 고르면 화면이 게임 세 개를 추천해 줘요.' },
+  { q: '휴대폰이 한 대만 있어도 되나요?', a: '대부분의 게임은 휴대폰 한 대로 할 수 있어요. TV나 노트북이 있으면 큰 화면을 띄우고 각자 폰으로 참여하는 방 게임도 할 수 있어요.' },
+  { q: '몇 명까지 함께 할 수 있나요?', a: '각자 폰으로 들어오는 방 게임은 한 방에 20명까지예요. OX 퀴즈나 가위바위보 왕처럼 화면 하나를 함께 보는 게임은 수백 명도 할 수 있어요.' },
+  { q: '술을 마시지 않아도 재미있나요?', a: '네. 기본 벌칙은 노래 한 소절이나 성대모사처럼 술이 없는 미션이에요. 술 벌칙은 만 19세 이상인지 확인한 뒤 술자리 모드를 켜야 나와요.' },
+];
 function home() {
   const popular = [...GAMES].filter((g) => g.cat !== 'R' && g.cat !== 'M').sort((a, b) => b.pop - a.pop).slice(0, 8);
   const audN = (id) => GAMES.filter((g) => g.aud.includes(id)).length;
@@ -84,6 +94,11 @@ function home() {
 </div></section>
 
 <section class="sec tight"><div class="wrap">
+  <div class="sec-h"><div><h2>몇 명이서 놀아요?</h2><p>인원만 누르면 그 숫자에 딱 맞는 게임과 진행 요령이 나와요.</p></div><a class="more" href="/players">인원별 추천 ›</a></div>
+  ${playerChips(0)}
+</div></section>
+
+<section class="sec tight"><div class="wrap">
   <div class="tvband">
     <div class="copy">
       <span class="eyebrow">TV로 같이하기 · 방 게임 8종</span>
@@ -119,6 +134,11 @@ function home() {
 </div></section>
 
 <section class="sec tight"><div class="wrap">
+  <div class="sec-h"><div><h2>질문·제시어 모음</h2><p>읽어 주기만 하면 되는 질문과 문제를 주제별로 모았어요.</p></div><a class="more" href="/list">전체 ${COLLECTIONS.length}가지 ›</a></div>
+  <div class="guides">${['balance-game-questions', 'liar-game-words', 'chosung-quiz', 'nonsense-quiz', 'party-penalties', 'icebreaking-questions', 'truth-game-questions', 'speed-quiz-words'].map((s) => COLLECTIONS.find((c) => c.slug === s)).map((c) => `<a class="guide-link" href="/list/${c.slug}"><b>${esc(c.name)}</b><span>${countOf(c).toLocaleString('ko-KR')}${c.unit} 바로 보기</span></a>`).join('')}</div>
+</div></section>
+
+<section class="sec tight"><div class="wrap">
   <div class="fbanners">
     <a class="fban" href="/planner" style="background-image:url('/img/nolda/banner-guide.webp')"><span class="t"><b>모임 진행표를<br>1분 만에</b><span>상황과 시간만 고르면 순서대로 할 게임과 진행 멘트가 나와요. 인쇄도 공유도 돼요.</span><em>모임 플래너 ›</em></span></a>
     <a class="fban yel" href="/make" style="background-image:url('/img/nolda/banner-make.webp')"><span class="t"><b>우리끼리<br>퀴즈 만들기</b><span>우리만 아는 문제로 퀴즈쇼를 열어요. 링크 하나로 TV에 띄워요.</span><em>퀴즈 만들기 ›</em></span></a>
@@ -140,6 +160,11 @@ function home() {
 </div></section>
 
 <section class="sec tight"><div class="wrap">
+  <div class="sec-h"><div><h2>놀다가 처음이라면</h2><p>자주 묻는 것부터 확인해 보세요.</p></div><a class="more" href="/about">놀다 소개 ›</a></div>
+  <div class="faq">${HOME_FAQ.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>
+</div></section>
+
+<section class="sec tight"><div class="wrap">
   <a class="fban light" href="/partner" style="background-image:url('/img/nolda/banner-partner.webp');min-height:220px"><span class="t"><b>파티룸·게스트하우스를<br>운영하시나요?</b><span>매장 전용 게임 페이지와 테이블 QR 카드를 만들어 드려요. 손님은 도착해서 QR만 찍으면 바로 놀 수 있어요.</span><em>공간 파트너 알아보기 ›</em></span></a>
 </div></section>`;
   return {
@@ -147,15 +172,16 @@ function home() {
     html: sitePage({
       path: '/', title: `놀다 NOLDA — 파티·모임·술자리 게임 추천, 같이 놀고 바로 즐기는 웹 게임`, desc: SITE.description, body, active: 'home', app: 'home',
       data: { games: compact() },
+      preload: [['/img/nolda/hero-mobile.webp', '(max-width: 819.98px)'], ['/img/nolda/hero-desktop.webp', '(min-width: 820px)']],
       jsonld: [
-        { '@context': 'https://schema.org', '@type': 'WebSite', name: '놀다', alternateName: ['NOLDA', '놀다 게임', 'noldalife'], url: SITE.url || undefined, description: SITE.description, inLanguage: ['ko', 'en', 'zh', 'ja'], potentialAction: { '@type': 'SearchAction', target: `${SITE.url || ''}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' } },
+        { '@context': 'https://schema.org', '@type': 'WebSite', '@id': '/#website', name: '놀다', alternateName: ['NOLDA', '놀다 NOLDA', '놀다 게임', 'nolda.life'], url: '/', publisher: { '@id': '/#organization' }, description: SITE.description, inLanguage: ['ko', 'en', 'zh', 'ja'], potentialAction: { '@type': 'SearchAction', target: `${SITE.url || ''}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' } },
         orgLd(),
-        { '@context': 'https://schema.org', '@type': 'WebApplication', name: '놀다 NOLDA', applicationCategory: 'GameApplication', operatingSystem: 'Web browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' }, description: SITE.tagline },
+        webAppLd('놀다 NOLDA', SITE.tagline, '/', 'GameApplication'),
+        faqLd(HOME_FAQ),
       ],
     }),
   };
 }
-export const orgLd = () => ({ '@context': 'https://schema.org', '@type': 'Organization', name: '놀다 NOLDA', legalName: SITE.operator.company, url: SITE.url || undefined, logo: `${SITE.url || ''}/img/icon-512.png`, email: SITE.email, address: { '@type': 'PostalAddress', streetAddress: SITE.operator.address, addressCountry: 'KR' }, founder: { '@type': 'Person', name: SITE.operator.ceo } });
 
 // ───────── 게임 찾기 ─────────
 function gamesIndex() {
@@ -180,13 +206,14 @@ function gamesIndex() {
   </div>
   <div class="frow"><span class="lbl">분류</span>${CATS.map((c) => `<button class="chip" type="button" data-f="cat" data-v="${c.id}" aria-pressed="false">${c.label}</button>`).join('')}</div>
 </div></div>
-<div class="wrap"><p class="result-count" id="f-count" aria-live="polite">게임 ${GAMES.length}가지</p>${byCat}<p class="empty" id="f-empty" hidden>조건에 맞는 게임이 없어요. 조건을 하나씩 풀어 보세요.</p></div>`;
+<div class="wrap"><p class="result-count" id="f-count" aria-live="polite">게임 ${GAMES.length}가지</p>${byCat}<p class="empty" id="f-empty" hidden>조건에 맞는 게임이 없어요. 조건을 하나씩 풀어 보세요.</p>
+<h2 class="cat-h">인원별 추천 <small>몇 명인지에 따라 골라 보세요</small></h2>${playerChips(0)}</div>`;
   return {
     path: '/games',
     html: sitePage({
       path: '/games', title: '게임 찾기 — 인원·상황별 파티 게임 목록', desc: `사다리타기, 369, 라이어 게임, 마피아, OX 퀴즈, 반응속도 테스트까지. 단체·소모임·커플·가족·혼자 하는 게임 ${GAMES.length}가지를 인원과 상황으로 골라 보세요.`,
       body, active: 'games', app: 'games',
-      jsonld: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: '놀다 게임 목록', itemListElement: GAMES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name, url: `/games/${g.slug}` })) }],
+      pageType: 'CollectionPage', jsonld: [crumbLd([['/', '홈'], ['/games', '게임 찾기']]), itemListLd('놀다 게임 목록', GAMES.map((g) => [g.name, gamePath(g.slug)]))],
     }),
   };
 }
@@ -197,7 +224,23 @@ function related(g) {
   const other = GAMES.filter((x) => x.slug !== g.slug && x.cat !== g.cat && x.rel.some((r) => g.rel.includes(r)) && x.mood !== (g.mood === 'calm' ? 'hype' : 'calm'));
   return [...same.slice(0, 2), ...other.sort((a, b) => b.pop - a.pop).slice(0, 4 - Math.min(2, same.length))].slice(0, 4);
 }
+// 받침에 맞춰 은/는
+const eun = (w) => { const c = w.replace(/[^가-힣0-9]/g, '').slice(-1); const n = c.charCodeAt(0) - 0xac00; return `${w}${n >= 0 && n < 11172 ? (n % 28 ? '은' : '는') : /[013678]/.test(c) ? '은' : '는'}`; };
+// 글에 없는 기본 질문(인원·준비물)은 게임 정보로 채운다
+function detailFaq(g) {
+  const has = (re) => g.faq.some((f) => re.test(f.q));
+  const add = [];
+  if (!has(/몇 명|명이서|둘이서도|몇 조/) && g.max > 1) add.push({ q: `${eun(g.name)} 몇 명이 할 수 있나요?`, a: `${g.min === g.max ? `${g.min}명이 하는 게임이에요.` : `${g.min}명부터 ${g.max}명까지 할 수 있어요.`} 한 판은 ${g.time.includes('~') && !/~$/.test(g.time) ? g.time : g.time.replace('~', '')} 정도 걸려요.` });
+  if (!has(/준비물|종이 없이|의자가 없|이어폰/) && g.cat !== 'M') {
+    const prep = g.prep.replace(/\s*\(.*$/, '');
+    add.push({ q: `${g.name} 준비물은 무엇인가요?`, a: g.play.kind === 'room' ? '각자 휴대폰만 있으면 돼요. TV나 노트북이 있으면 큰 화면에 띄우고 함께 볼 수 있어요.' : prep === '없음' ? '준비물은 없어요. 자리에 앉아서 바로 시작하면 돼요.' : prep === '휴대폰 1대' ? '휴대폰 한 대만 있으면 돼요. 앱을 설치하지 않고 브라우저에서 바로 열 수 있어요.' : `${g.prep}이 있으면 돼요.` });
+  }
+  return [...g.faq, ...add];
+}
 function gameDetail(g) {
+  const faq = detailFaq(g);
+  const canonical = gamePath(g.slug);
+  const more = seeAlso(g);
   const pens = PENALTIES.filter((p) => p.lv === 1);
   const pick = [0, 7, 13].map((i) => pens[(i + g.code.charCodeAt(2)) % pens.length]);
   const roomInfo = g.room ? ROOM_GAMES.find((r) => r.id === g.room) : null;
@@ -228,17 +271,24 @@ ${crumbs(items)}
 ${g.variants.length ? `<h2>우리 룰 — 시작 전에 골라요</h2><p>같은 게임도 모임마다 규칙이 조금씩 달라요. 시작 전에 아래 중 무엇으로 할지 정해 두면 다툴 일이 없어요.</p><ul class="variants">${g.variants.map((v) => `<li><b>${esc(v.t)}</b><span>${esc(v.d)}</span></li>`).join('')}</ul>` : ''}
 ${g.tips.length ? `<h2>진행 팁</h2><ul class="tips">${g.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
 ${g.cat !== 'R' && g.cat !== 'M' ? `<h2>어울리는 벌칙</h2><ul class="pen-list">${pick.map((p) => `<li>${esc(p.t)}<span class="pill">순한맛</span></li>`).join('')}</ul><p><a href="/penalty">벌칙 룰렛에서 더 보기 ›</a></p>` : ''}
-${faqHtml(g.faq)}
+${faqHtml(faq)}
+${more.length ? `<h2>${esc(g.name)} 더 재미있게 하기</h2>${linkCards(more)}` : ''}
 <h2>이 게임 이야기</h2><div id="game-posts" data-game="${g.slug}"><p class="muted">불러오는 중이에요…</p></div><p><a href="/community/write?board=review&game=${g.slug}">후기·우리 룰 남기기 ›</a></p>
 <div class="vote" data-vote="${g.slug}"><b>이 게임 어땠어요?</b><button type="button" data-v="up">재밌었어요</button><button type="button" data-v="down">별로였어요</button></div>
 <h2>함께 하기 좋은 게임</h2>
 <div class="gcards">${related(g).map((x) => gcard(x)).join('')}</div>
 </article>
 </div>`;
-  const ld = [crumbLd(items), faqLd(g.faq), { '@context': 'https://schema.org', '@type': 'HowTo', name: `${g.name} 하는 법`, description: g.short, image: `${SITE.url || ''}${gimg(g.slug)}`, totalTime: `PT${g.mins || 10}M`, supply: g.prep ? [{ '@type': 'HowToSupply', name: g.prep }] : undefined, step: g.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s })) }].filter(Boolean);
+  const path = `/games/${g.slug}`;
+  const own = canonical === path;
+  const ld = own ? [
+    crumbLd(items), faqLd(faq),
+    howtoLd(`${g.name} 하는 법`, g.short, g.steps, { image: gimg(g.slug), totalTime: `PT${g.mins || 10}M`, supply: g.prep && !/^없음/.test(g.prep) ? [{ '@type': 'HowToSupply', name: g.prep }] : undefined }),
+    { '@context': 'https://schema.org', '@type': 'Game', '@id': `${path}#game`, name: g.name, alternateName: g.alias && g.alias.length ? g.alias : undefined, description: g.oneLine, url: path, image: gimg(g.slug), inLanguage: 'ko', genre: catLabel(g.cat), isAccessibleForFree: true, numberOfPlayers: { '@type': 'QuantitativeValue', minValue: g.min, maxValue: g.max }, publisher: { '@id': '/#organization' } },
+  ].filter(Boolean) : [];
   return {
     path: `/games/${g.slug}`,
-    html: sitePage({ path: `/games/${g.slug}`, title: `${g.name} 규칙과 하는 법`, desc: g.short, body, active: 'games', app: 'detail', jsonld: ld, ogType: 'article', data: { games: [[g.slug, g.name]] } }),
+    html: sitePage({ path, canonical, title: `${g.name} 하는 법과 규칙 — ${people(g)}, ${g.time}`, desc: g.short, body, active: 'games', app: 'detail', jsonld: ld, ogType: 'article', data: { games: [[g.slug, g.name]] } }),
   };
 }
 
@@ -267,13 +317,23 @@ function toolsIndex() {
 <div class="sec-h" style="margin-top:12px"><div><h1 class="display" style="font-size:clamp(30px,7vw,44px)">랜덤 도구</h1><p>사다리, 룰렛, 제비뽑기처럼 공평하게 정해야 할 때. 진행을 돕는 타이머와 점수판도 있어요.</p></div></div>
 <div class="gcards">${cards}<a class="gcard" href="/penalty" style="background:var(--ink);color:#fff;border-color:var(--ink)"><span class="gtop" style="color:#c9cbd0">${icon('bolt')}</span><h3>벌칙 룰렛</h3><p style="color:#c9cbd0">순한맛부터 매운맛까지, 술 없는 벌칙 기본</p></a></div>
 </div>`;
-  return { path: '/tools', html: sitePage({ path: '/tools', title: '랜덤 도구 — 사다리타기·룰렛·제비뽑기·팀 나누기', desc: '사다리타기, 룰렛 돌리기, 제비뽑기, 손가락 뽑기, 병 돌리기, 팀 나누기, 순서 정하기, 행운 번호 추첨, 윷 던지기를 설치 없이 바로. 타이머와 점수판도 있어요.', body, active: 'tools', app: 'tools' }) };
+  return { path: '/tools', html: sitePage({ path: '/tools', title: '랜덤 도구 — 사다리타기·룰렛·제비뽑기·팀 나누기', desc: '사다리타기, 룰렛 돌리기, 제비뽑기, 손가락 뽑기, 병 돌리기, 팀 나누기, 순서 정하기, 행운 번호 추첨, 윷 던지기를 설치 없이 바로. 타이머와 점수판도 있어요.', body, active: 'tools', app: 'tools', pageType: 'CollectionPage', jsonld: [crumbLd([['/', '홈'], ['/tools', '랜덤 도구']]), itemListLd('랜덤 도구', [...TOOLS.map((t) => [t.game ? bySlug[t.game].name : t.name, `/tools/${t.slug}`]), ['벌칙 룰렛', '/penalty']])] }) };
 }
 
+const TOOL_TITLE = {
+  ladder: '사다리타기 — 2명부터 30명까지, 온라인 사다리 게임', roulette: '룰렛 돌리기 — 항목을 직접 적는 온라인 돌림판', pick: '제비뽑기·폭탄 돌리기 — 휴대폰으로 하는 복불복', finger: '손가락 터치 뽑기 — 화면에 손가락 올려 한 명 뽑기', bottle: '병 돌리기 — 휴대폰 화면으로 돌리는 병', team: '팀 나누기 — 랜덤 조 짜기, 이름만 넣으면 끝', order: '순서 정하기 — 발표·게임 순서 랜덤 뽑기', draw: '행운 번호 추첨 — 경품 추첨용 랜덤 번호 뽑기', yut: '윷 던지기 — 윷 없이 휴대폰으로 하는 윷놀이', timer: '타이머 — 큰 글씨로 보는 온라인 타이머', score: '점수판 — 팀별 점수를 크게 띄우는 온라인 점수판',
+};
+const TOOL_EXTRA = {
+  timer: { steps: ['30초부터 5분까지 자주 쓰는 시간을 고르고, 필요하면 10초씩 늘리거나 줄여요.', '시작을 누르면 남은 시간이 크게 보여요. 진행 중에도 10초를 더하거나 뺄 수 있어요.', '5초 남았을 때부터 소리가 나고, 끝나면 소리와 진동으로 알려 줘요.'], faq: [{ q: '타이머 소리가 안 나요.', a: '휴대폰이 무음이거나 미디어 음량이 꺼져 있는지 확인해 보세요. 타이머가 도는 동안에는 다른 앱으로 넘어가지 말고 화면을 켜 두세요.' }] },
+  score: { steps: ['팀이나 사람 이름을 적어요.', '점수가 날 때마다 + 와 − 를 눌러요.', '휴대폰을 눕혀 모두가 보이는 곳에 두면 응원이 붙어요.'], faq: [{ q: '팀이 여러 개여도 되나요?', a: '네. 팀·사람 추가를 눌러 열 칸까지 늘릴 수 있어요. 적어 둔 이름과 점수는 이 휴대폰에 남아 있어요.' }] },
+};
 function toolPage(t) {
   const g = t.game ? bySlug[t.game] : null;
   const name = g ? g.name : t.name;
   const items = [['/', '홈'], ['/tools', '랜덤 도구'], [`/tools/${t.slug}`, name]];
+  const steps = g ? g.steps : TOOL_EXTRA[t.slug].steps;
+  const faq = g ? g.faq : TOOL_EXTRA[t.slug].faq;
+  const desc = g ? g.short : t.short;
   const body = `<div class="wrap mid">${crumbs(items)}</div>
 <div class="app-wrap" style="padding-top:8px">
   <div class="tool-h"><div><h1>${esc(name)}</h1><p>${esc(g ? g.oneLine : t.one)}</p></div></div>
@@ -281,16 +341,22 @@ function toolPage(t) {
 </div>
 <div class="wrap mid"><article class="doc">
   <div class="answer"><b>짧게 답하면</b><p>${esc(g ? g.short : t.short)}</p></div>
-  ${g ? `<h2>쓰는 법</h2><ol class="howto">${g.steps.map((s, i) => `<li data-n="${i + 1}">${esc(s)}</li>`).join('')}</ol>${g.variants.length ? `<h2>이렇게도 써요</h2><ul class="variants">${g.variants.map((v) => `<li><b>${esc(v.t)}</b><span>${esc(v.d)}</span></li>`).join('')}</ul>` : ''}${faqHtml(g.faq)}` : ''}
+  ${g ? `<h2>쓰는 법</h2><ol class="howto">${g.steps.map((s, i) => `<li data-n="${i + 1}">${esc(s)}</li>`).join('')}</ol>${g.variants.length ? `<h2>이렇게도 써요</h2><ul class="variants">${g.variants.map((v) => `<li><b>${esc(v.t)}</b><span>${esc(v.d)}</span></li>`).join('')}</ul>` : ''}${g.tips.length ? `<h2>쓸 때 알아 두면 좋은 것</h2><ul class="tips">${g.tips.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}` : `<h2>쓰는 법</h2><ol class="howto">${steps.map((s, i) => `<li data-n="${i + 1}">${esc(s)}</li>`).join('')}</ol>`}${faqHtml(faq)}
+  ${g ? `<h2>함께 보면 좋은 글</h2>${linkCards([...new Set(['/guide/fair-random-pick', ...seeAlso(g)])].slice(0, 4))}<p><a href="/games/${g.slug}">${g.slug === 'yut' ? '윷놀이 규칙과 말판 보기' : `${esc(g.name)} 후기와 우리 룰 보기`} ›</a></p>` : ''}
   <h2>다른 도구</h2>${tiles()}
 </article></div>`;
   return {
     path: `/tools/${t.slug}`,
-    html: sitePage({ path: `/tools/${t.slug}`, title: g ? `${name} — 설치 없이 바로` : `${name} — 파티 게임 진행 도구`, desc: g ? g.short : t.short, body, active: 'tools', app: `tool-${t.slug}`, jsonld: [crumbLd(items), g ? faqLd(g.faq) : null].filter(Boolean) }),
+    html: sitePage({ path: `/tools/${t.slug}`, title: TOOL_TITLE[t.slug], desc, body, active: 'tools', app: `tool-${t.slug}`, jsonld: [crumbLd(items), webAppLd(name, desc, `/tools/${t.slug}`), howtoLd(`${name} 쓰는 법`, desc, steps), faqLd(faq)] }),
   };
 }
 
 // ───────── 벌칙 ─────────
+const PENALTY_FAQ = [
+  { q: '술 없는 벌칙만 나오게 할 수 있나요?', a: '기본이 술 없는 벌칙이에요. 술 벌칙은 만 19세 이상임을 확인하고 술자리 모드를 켰을 때만 나오고, 그때도 술 없는 대안이 함께 보여요.' },
+  { q: '벌칙이 하기 싫으면 어떻게 하나요?', a: '패스권을 쓰면 돼요. 한 사람당 두 장이 기본이고, 쓴 이유는 묻지 않는 게 규칙이에요.' },
+  { q: '벌칙 목록을 한 번에 볼 수 있나요?', a: '벌칙 모음 페이지에 술 없는 벌칙을 가벼운 것과 조금 용기가 필요한 것으로 나눠 정리해 두었어요.' },
+];
 function penalty() {
   const items = [['/', '홈'], ['/penalty', '벌칙 룰렛']];
   const body = `<div class="wrap mid">${crumbs(items)}</div>
@@ -304,8 +370,10 @@ function penalty() {
   <ul class="variants"><li><b>순한맛</b><span>노래 한 소절, 성대모사, 칭찬 세 가지처럼 누구나 할 수 있는 미션</span></li><li><b>보통맛</b><span>노래 1절, 즉석 CF, 별명으로 불리기처럼 조금 더 용기가 필요한 미션</span></li><li><b>매운맛</b><span>술자리 모드에서만. 술 벌칙에는 술 없는 대안이 함께 나와요</span></li><li><b>패스권</b><span>한 사람당 두 장이 기본. 다 쓰면 다음 벌칙은 피할 수 없어요</span></li></ul>
   <h2>놀다 벌칙에 없는 것</h2>
   <ul class="tips"><li>연속 원샷처럼 과음을 부추기는 벌칙</li><li>몸에 닿거나 외모를 평가하는 벌칙</li><li>한 사람을 망신 주는 벌칙</li></ul>
+  ${faqHtml(PENALTY_FAQ)}
+  <h2>함께 보면 좋은 글</h2>${linkCards(['/list/party-penalties', '/list/king-game-orders', '/guide/drinking-games-list', '/guide/fair-random-pick'])}
 </article></div>`;
-  return { path: '/penalty', html: sitePage({ path: '/penalty', title: '벌칙 룰렛 — 술 없는 벌칙부터 매운맛까지', desc: '게임에서 진 사람이 돌리는 벌칙 룰렛. 노래 한 소절, 성대모사 같은 술 없는 벌칙이 기본이고 패스권도 있어요.', body, active: 'penalty', app: 'tool-penalty', data: { penalties: PENALTIES }, jsonld: [crumbLd(items)] }) };
+  return { path: '/penalty', html: sitePage({ path: '/penalty', title: '벌칙 룰렛 — 술 없는 벌칙부터 매운맛까지', desc: '게임에서 진 사람이 돌리는 벌칙 룰렛. 노래 한 소절, 성대모사 같은 술 없는 벌칙이 기본이고 패스권도 있어요.', body, active: 'penalty', app: 'tool-penalty', data: { penalties: PENALTIES }, jsonld: [crumbLd(items), webAppLd('벌칙 룰렛', '게임에서 진 사람이 돌리는 벌칙 룰렛', '/penalty'), faqLd(PENALTY_FAQ)] }) };
 }
 
 // ───────── 폰 하나로 하는 게임(/go) ─────────
@@ -377,36 +445,42 @@ function room() {
 <section class="sec tight"><div class="wrap mid">
   <div class="guides"><a class="guide-link" href="/make"><b>우리끼리 퀴즈 만들기</b><span>우리만 아는 문제로 퀴즈쇼를 열어요. 저장하면 6자리 코드가 나와요.</span></a><a class="guide-link" href="/star"><b>주인공 퀴즈 미리 준비하기</b><span>생일·송별회 주인공 몰래 질문을 골라 두세요.</span></a><a class="guide-link" href="/sticker"><b>자리 QR 카드 인쇄</b><span>파티룸·매장 테이블에 붙여 두는 안내 카드예요.</span></a></div>
 </div></section>`;
-  return { path: '/room', html: sitePage({ path: '/room', title: '방 게임 — TV에 띄우고 각자 폰으로', desc: 'TV나 노트북에 큰 화면을 열고 각자 폰으로 QR을 찍어 참여하는 파티 게임 8종. 퀴즈쇼, 라이어 게임, 그림 릴레이, 몸으로 말해요까지.', body, active: 'room', app: 'room', data: { rooms: ROOM_GAMES } }) };
+  return { path: '/room', html: sitePage({ path: '/room', title: '방 게임 — TV에 띄우고 각자 폰으로', desc: 'TV나 노트북에 큰 화면을 열고 각자 폰으로 QR을 찍어 참여하는 파티 게임 8종. 퀴즈쇼, 라이어 게임, 그림 릴레이, 몸으로 말해요까지.', body, active: 'room', app: 'room', data: { rooms: ROOM_GAMES }, jsonld: [crumbLd([['/', '홈'], ['/room', '방 게임']]), itemListLd('TV로 같이하는 방 게임', ROOM_GAMES.map((r) => [r.name, gamePath(r.slug)])), howtoLd('TV로 파티 게임 하는 법', 'TV나 노트북에 큰 화면을 띄우고 각자 폰으로 참여하는 방법', ['TV 브라우저나 TV에 연결한 노트북에서 큰 화면 열기를 누르면 방 번호와 QR이 나와요.', '폰 카메라로 QR을 찍고 닉네임과 캐릭터를 골라요.', '처음 들어온 방장이 폰에서 게임을 골라 시작해요.'])] }) };
 }
 
 // ───────── 모임 꿀팁 ─────────
-export const GUIDE_IMG = { 'mt-games': 'scene-mt', 'work-party-games': 'scene-workshop', 'icebreaking-games': 'scene-guesthouse', 'birthday-party-games': 'scene-birthday', 'couple-games': 'scene-couple', 'family-games': 'scene-holiday', 'drinking-games-list': 'aud-crew', 'party-room-games': 'banner-partner', 'guesthouse-party-games': 'scene-guesthouse', 'club-meetup-games': 'scene-club', 'cafe-games': 'scene-boardgame', 'year-end-party-games': 'banner-awards', 'group-recreation-games': 'aud-big', 'solo-games': 'aud-solo', 'host-guide': 'banner-guide', 'phone-party-games': 'banner-phone' };
-const guideImg = (slug) => `/img/nolda/${GUIDE_IMG[slug] || 'banner-recommend'}.webp`;
+export const GUIDE_IMG = { 'mt-games': 'scene-mt', 'work-party-games': 'scene-workshop', 'icebreaking-games': 'scene-guesthouse', 'birthday-party-games': 'scene-birthday', 'couple-games': 'scene-couple', 'family-games': 'scene-holiday', 'drinking-games-list': 'aud-crew', 'party-room-games': 'banner-partner', 'guesthouse-party-games': 'scene-guesthouse', 'club-meetup-games': 'scene-club', 'cafe-games': 'scene-boardgame', 'year-end-party-games': 'banner-awards', 'group-recreation-games': 'aud-big', 'solo-games': 'aud-solo', 'host-guide': 'banner-guide', 'phone-party-games': 'banner-phone', 'new-year-party-games': 'banner-awards', 'seollal-family-games': 'scene-holiday', 'college-orientation-games': 'scene-mt', 'classroom-games': 'aud-big', 'housewarming-games': 'scene-boardgame', 'online-meeting-games': 'aud-solo', 'farewell-party-games': 'scene-birthday', 'camping-games': 'scene-guesthouse', 'kids-birthday-games': 'aud-duo', 'tv-party-games': 'tv', 'fair-random-pick': 'banner-recommend' };
+export const guideImg = (slug) => `/img/nolda/${GUIDE_IMG[slug] || 'banner-recommend'}.webp`;
 function guideIndex() {
   const body = `<div class="wrap mid">${crumbs([['/', '홈'], ['/guide', '모임 꿀팁']])}
 <div class="sec-h" style="margin-top:12px"><div><h1 class="display" style="font-size:clamp(30px,7vw,44px)">모임 꿀팁</h1><p>상황별로 어떤 게임을, 어떤 순서로 하면 좋은지 정리했어요.</p></div></div>
 <div class="scenes">${GUIDES.map((g) => `<a class="scene" href="/guide/${g.slug}"><img src="${guideImg(g.slug)}" alt="" width="400" height="250" loading="lazy" decoding="async"><div><b>${esc(g.title.split(' — ')[0])}</b><span>${esc(g.title.split(' — ')[1] || g.desc)}</span></div></a>`).join('')}</div></div>`;
-  return { path: '/guide', html: sitePage({ path: '/guide', title: '모임 꿀팁 — 상황별 게임 추천', desc: 'MT, 회식, 첫 만남, 생일파티, 커플, 명절 가족 모임까지. 상황별로 어떤 게임을 어떤 순서로 하면 좋은지 정리했어요.', body, active: 'guide', app: 'guide' }) };
+  return { path: '/guide', html: sitePage({ path: '/guide', title: '모임 꿀팁 — 상황별 게임 추천', desc: 'MT, 회식, 첫 만남, 생일파티, 커플, 명절 가족 모임까지. 상황별로 어떤 게임을 어떤 순서로 하면 좋은지 정리했어요.', body, active: 'guide', app: 'guide', pageType: 'CollectionPage', jsonld: [crumbLd([['/', '홈'], ['/guide', '모임 꿀팁']]), itemListLd('모임 꿀팁', GUIDES.map((g) => [g.title, `/guide/${g.slug}`]))] }) };
 }
 function guidePage(gd) {
+  const used = [...new Set(gd.sections.flatMap((s) => s.games))].map((s) => bySlug[s]);
+  const idx = GUIDES.findIndex((x) => x.slug === gd.slug);
+  const near = [1, 2, 3, 4].map((k) => GUIDES[(idx + k) % GUIDES.length]);
+  const cols = COLLECTIONS.filter((c) => c.game && used.some((g) => g.slug === c.game)).slice(0, 3).map((c) => `/list/${c.slug}`);
   const items = [['/', '홈'], ['/guide', '모임 꿀팁'], [`/guide/${gd.slug}`, gd.title.split(' — ')[0]]];
   const body = `<div class="wrap mid">${crumbs(items)}
 <article class="doc article">
 <h1>${esc(gd.title)}</h1>
-<p class="meta">고친 날 ${gd.updated} · 놀다 운영팀</p>
+<p class="meta">고친 날 <time datetime="%%LASTMOD%%">%%LASTMOD%%</time> · 놀다 운영팀</p>
 <img class="guide-hero" src="${guideImg(gd.slug)}" alt="${esc(gd.title.split(' — ')[0])} 장면 그림" width="800" height="470" decoding="async">
 <div class="answer"><b>짧게 답하면</b><p>${esc(gd.short)}</p></div>
-<nav class="toc" aria-label="목차"><b>목차</b><ol>${gd.sections.map((s, i) => `<li><a href="#s${i + 1}">${esc(s.h)}</a></li>`).join('')}${gd.faq.length ? '<li><a href="#faq">자주 묻는 것</a></li>' : ''}</ol></nav>
+<nav class="toc" aria-label="목차"><b>목차</b><ol>${gd.sections.map((s, i) => `<li><a href="#s${i + 1}">${esc(s.h)}</a></li>`).join('')}${used.length > 1 ? '<li><a href="#games">이 글의 게임 한눈에 보기</a></li>' : ''}${gd.faq.length ? '<li><a href="#faq">자주 묻는 것</a></li>' : ''}</ol></nav>
 ${gd.sections.map((s, i) => `<h2 id="s${i + 1}">${esc(s.h)}</h2>${s.p.map((p) => `<p>${esc(p)}</p>`).join('')}${s.games.length ? `<div class="inline-games">${s.games.map((sl) => gcard(bySlug[sl])).join('')}</div>` : ''}`).join('')}
+${used.length > 1 ? `<h2 id="games">이 글의 게임 한눈에 보기</h2>${gameTable(used.map((g) => [g]))}` : ''}
 ${faqHtml(gd.faq)}
-<h2>다른 꿀팁</h2><div class="guides">${GUIDES.filter((x) => x.slug !== gd.slug).slice(0, 4).map((x) => `<a class="guide-link" href="/guide/${x.slug}"><b>${esc(x.title)}</b></a>`).join('')}</div>
+${cols.length ? `<h2>바로 쓰는 질문·제시어</h2>${linkCards(cols)}` : ''}
+<h2>다른 꿀팁</h2><div class="guides">${near.map((x) => `<a class="guide-link" href="/guide/${x.slug}"><b>${esc(x.title)}</b></a>`).join('')}</div>
 </article></div>`;
   return {
     path: `/guide/${gd.slug}`,
     html: sitePage({
       path: `/guide/${gd.slug}`, title: gd.title, desc: gd.desc, body, active: 'guide', app: 'guide', ogType: 'article',
-      jsonld: [crumbLd(items), faqLd(gd.faq), { '@context': 'https://schema.org', '@type': 'Article', headline: gd.title, description: gd.desc, image: `${SITE.url || ''}${guideImg(gd.slug)}`, datePublished: gd.updated, dateModified: gd.updated, inLanguage: 'ko', author: { '@type': 'Organization', name: '놀다 NOLDA' }, publisher: { '@type': 'Organization', name: '놀다 NOLDA', logo: { '@type': 'ImageObject', url: `${SITE.url || ''}/img/icon-512.png` } } }].filter(Boolean),
+      jsonld: [crumbLd(items), faqLd(gd.faq), { '@context': 'https://schema.org', '@type': 'Article', headline: gd.title, description: gd.desc, image: [ogImage(`/guide/${gd.slug}`), guideImg(gd.slug)], url: `/guide/${gd.slug}`, mainEntityOfPage: `/guide/${gd.slug}`, datePublished: gd.updated, dateModified: '%%LASTMOD%%', inLanguage: 'ko', author: { '@type': 'Organization', '@id': '/#organization', name: '놀다 NOLDA', url: '/about' }, publisher: { '@id': '/#organization' } }, used.length ? itemListLd(`${gd.title.split(' — ')[0]} 추천 게임`, used.map((g) => [g.name, gamePath(g.slug)])) : null].filter(Boolean),
     }),
   };
 }
@@ -509,9 +583,9 @@ ${rules5()}
 <h2>5. 신고</h2><p>청소년에게 해로운 내용을 발견하면 위 이메일이나 페이지 아래 ‘의견 보내기’로 알려 주세요.</p>`;
   return [
     policyShell('/policy', '놀다 놀이 수칙', rulesInner, '놀다 운영팀이 게임과 카드, 벌칙을 만들 때 지키는 다섯 가지 약속과 안전하게 노는 법.'),
-    policyShell('/policy/terms', '이용약관', terms, '놀다 이용약관'),
-    policyShell('/policy/privacy', '개인정보 처리방침', privacy, '놀다 개인정보 처리방침'),
-    policyShell('/policy/youth', '청소년 보호 정책', youth, '놀다 청소년 보호 정책'),
+    policyShell('/policy/terms', '이용약관', terms, '놀다 서비스의 이용 조건, 회원가입과 탈퇴, 포인트와 커뮤니티 운영 기준을 정한 이용약관이에요.'),
+    policyShell('/policy/privacy', '개인정보 처리방침', privacy, '놀다가 어떤 정보를 왜 받고 얼마나 보관하는지, 어떻게 지우는지 알려 드리는 개인정보 처리방침이에요.'),
+    policyShell('/policy/youth', '청소년 보호 정책', youth, '술자리 모드 제한, 유해 표현 관리, 사행성 차단 등 청소년이 안전하게 쓰도록 놀다가 지키는 정책이에요.'),
   ];
 }
 
@@ -527,12 +601,20 @@ function shell({ path, title, css, js, cls, body, noindex = true, desc = SITE.de
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="theme-color" content="#fafaf8">
-${noindex ? '<meta name="robots" content="noindex">' : ''}
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE.url}${path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="놀다 NOLDA">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${SITE.url}${path}">
+<meta property="og:image" content="${SITE.url}${ogImage(path)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">`}
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@400;600;700;800;900&display=swap">
+${FONT_TAGS}
 ${['base', ...css].map((c) => `<link rel="stylesheet" href="/css/${c}.css?v=${VERSION}">`).join('\n')}
 </head>
 <body>
@@ -587,6 +669,7 @@ export function allPages(stickerHtml) {
     ...engineShells(),
     ...morePages(),
     ...noldaPages(),
+    ...seoPages(),
     ...i18nPages(),
     ...misc(stickerHtml),
   ];
@@ -595,7 +678,7 @@ export function allPages(stickerHtml) {
 // 사이트맵용 목록(색인 대상만)
 export function indexable() {
   return [
-    '/', '/games', ...GAMES.map((g) => `/games/${g.slug}`), '/tools', ...TOOLS.map((t) => `/tools/${t.slug}`), '/penalty', '/room', '/make', '/star', '/guide', ...GUIDES.map((g) => `/guide/${g.slug}`), '/partner', '/policy', '/policy/terms', '/policy/privacy', '/policy/youth', ...moreIndexable(), ...noldaIndexable(), ...i18nIndexable(),
+    '/', '/games', ...GAMES.filter((g) => !CANON[g.slug]).map((g) => `/games/${g.slug}`), '/tools', ...TOOLS.map((t) => `/tools/${t.slug}`), '/penalty', '/room', '/make', '/star', '/guide', ...GUIDES.map((g) => `/guide/${g.slug}`), '/partner', '/policy', '/policy/terms', '/policy/privacy', '/policy/youth', ...moreIndexable(), ...noldaIndexable(), ...seoIndexable(), ...i18nIndexable(),
   ];
 }
 export { TODAY };

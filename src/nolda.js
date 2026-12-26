@@ -3,8 +3,6 @@ import { cleanText } from './lib/filter.js';
 import { one, all, run, rateOk, adminLog, kstDay, DAY, memberSchema } from './members/db.js';
 import { clientKey, currentUser, mailReady } from './members/auth.js';
 import { SITE } from '../site.config.mjs';
-import { PAGES } from './generated/pages.js';
-const INDEXNOW_KEY = SITE.indexNowKey;
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS reservations (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, type TEXT NOT NULL, kind TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'new', name TEXT NOT NULL, phone TEXT NOT NULL DEFAULT '', email TEXT NOT NULL DEFAULT '', org TEXT NOT NULL DEFAULT '', event_date TEXT NOT NULL DEFAULT '', people INTEGER NOT NULL DEFAULT 0, place TEXT NOT NULL DEFAULT '', msg TEXT NOT NULL DEFAULT '', src TEXT NOT NULL DEFAULT '', uid INTEGER NOT NULL DEFAULT 0, memo TEXT NOT NULL DEFAULT '', created INTEGER NOT NULL, updated INTEGER NOT NULL)`,
@@ -254,20 +252,6 @@ export async function adminBook(request, env, url, actor, sub) {
 }
 
 // ───────── SEO: IndexNow 로 새 주소 알리기(네이버·빙 등) ─────────
-export async function indexNow(env, url) {
-  const base = (SITE.url || url.origin).replace(/\/$/, '');
-  const host = new URL(base).hostname;
-  if (/localhost|127\.0\.0\.1/.test(host)) return { err: '실제 주소에서만 보낼 수 있어요.' };
-  const list = PAGES.map((p) => `${base}${p}`).slice(0, 9000);
-  const body = JSON.stringify({ host, key: INDEXNOW_KEY, keyLocation: `${base}/${INDEXNOW_KEY}.txt`, urlList: list });
-  const out = [];
-  for (const ep of ['https://searchadvisor.naver.com/indexnow', 'https://api.indexnow.org/indexnow']) {
-    const r = await fetch(ep, { method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' }, body }).catch((e) => ({ status: 0, statusText: String(e) }));
-    out.push({ ep, status: r.status });
-  }
-  return { ok: true, count: list.length, out };
-}
-
 // 오래된 기록 정리: 방문 기록 400일, 끝난 예약의 연락처는 1년 뒤 지움
 export async function noldaPurge(env) {
   await noldaSchema(env);

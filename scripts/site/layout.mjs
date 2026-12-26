@@ -1,10 +1,42 @@
 // 놀다 정적 페이지 공통 틀(머리·바닥·아이콘). 빌드 때 쓰고, 서버(공간 페이지)용 조각도 여기서 만든다.
 import { SITE } from '../../site.config.mjs';
+import { VERSION } from '../../src/generated/version.js';
+import { OG } from '../../src/generated/og.js';
 
 export const esc = (s) =>
   String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-export const VERSION = Date.now().toString(36);
+export { VERSION };
+export const BASE = (SITE.url || '').replace(/\/$/, '');
+const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@400;600;700;800;900&display=swap';
+// 글꼴 때문에 첫 화면이 늦지 않게 뒤에서 불러온다(자바스크립트가 꺼져 있으면 바로).
+export const FONT_TAGS = `<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="${FONT_CSS}">
+<link rel="stylesheet" href="${FONT_CSS}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="${FONT_CSS}"></noscript>`;
+
+// 페이지마다 만든 공유 이미지(scripts/og.mjs)가 있으면 그걸, 없으면 기본 이미지를 쓴다.
+const OG_SET = new Set(OG);
+export const ogName = (path) => (path === '/' ? 'home' : path.replace(/^\/|\/$/g, '').replace(/\//g, '-'));
+export const ogImage = (path) => (OG_SET.has(ogName(path)) ? `/img/og/${ogName(path)}.jpg` : '/img/og.png');
+
+// 구조화 데이터 안의 사이트 안 주소는 모두 절대 주소로 바꾼다.
+const URL_KEYS = new Set(['item', 'url', 'image', 'logo', '@id', 'contentUrl', 'mainEntityOfPage']);
+export const absLd = (v, key) => {
+  if (typeof v === 'string') return URL_KEYS.has(key) && v[0] === '/' ? `${BASE}${v}` : v;
+  if (Array.isArray(v)) return v.map((x) => absLd(x, key));
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).filter(([, x]) => x !== undefined).map(([k, x]) => [k, absLd(x, k)]));
+  return v;
+};
+export const ORG_REF = { '@id': '/#organization' };
+// 빌드할 때 그 페이지 내용이 실제로 바뀐 날짜로 채워지는 자리
+export const LASTMOD = '%%LASTMOD%%';
+// 태그를 통째로 붙여 넣어도 값만 쓴다.
+export const verifyValue = (v) => {
+  const m = String(v || '').match(/content\s*=\s*["']([^"']+)["']/i);
+  return (m ? m[1] : String(v || '')).trim();
+};
 
 const P = (d) => `<path d="${d}"/>`;
 export const ICONS = {
@@ -89,41 +121,56 @@ export const langMenu = (path, cur = 'ko') => {
   return `<details class="lang"><summary aria-label="언어 Language">${LANGS[cur].short}</summary><div>${Object.entries(LANGS).map(([l, v]) => `<a href="${alt[l] || v.home}" hreflang="${l}" lang="${l}"${l === cur ? ' aria-current="true"' : ''}>${v.label}</a>`).join('')}</div></details>`;
 };
 
-export function headTags({ title, desc, path, noindex, jsonld, ogType = 'website' }) {
-  const base = SITE.url ? SITE.url.replace(/\/$/, '') : '';
+export function headTags({ title, desc, path, noindex, jsonld, ogType = 'website', canonical, image, lang = 'ko', pageType = 'WebPage', preload = [], dated = true }) {
   const v = SITE.verify || {};
-  return `<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}">
-${noindex ? '<meta name="robots" content="noindex, follow">' : ''}
-${base && !noindex ? `<link rel="canonical" href="${base}${path === '/' ? '/' : path}">` : ''}
-<meta name="theme-color" content="#2445EC">
-${hreflang(base, path)}
-<meta property="og:type" content="${ogType}">
-<meta property="og:site_name" content="놀다 NOLDA">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${base}/img/og.png">
-${base ? `<meta property="og:url" content="${base}${path}">` : ''}
-<meta name="twitter:card" content="summary_large_image">
-${v.google ? `<meta name="google-site-verification" content="${esc(v.google)}">` : ''}
-${v.naver ? `<meta name="naver-site-verification" content="${esc(v.naver)}">` : ''}
-${v.daum ? `<meta name="daum-site-verification" content="${esc(v.daum)}">` : ''}
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="/img/icon-180.png">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@400;600;700;800;900&display=swap">
-<link rel="stylesheet" href="/css/base.css?v=${VERSION}">
-<link rel="stylesheet" href="/css/pan.css?v=${VERSION}">
-<link rel="stylesheet" href="/css/pan2.css?v=${VERSION}">
-<link rel="stylesheet" href="/css/nolda.css?v=${VERSION}">
-<link rel="alternate" type="application/rss+xml" title="놀다 새 글" href="/feed.xml">
-${(jsonld || []).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}`;
+  const canon = canonical || path;
+  const img = `${BASE}${image || ogImage(canon)}`;
+  const own = canon === path;
+  const verify = [['google-site-verification', v.google], ['naver-site-verification', v.naver], ['msvalidate.01', v.bing]].filter(([, x]) => x).map(([n, x]) => `<meta name="${n}" content="${esc(verifyValue(x))}">`);
+  const pageLd = noindex || !own ? [] : [{
+    '@context': 'https://schema.org', '@type': pageType, '@id': `${path}#webpage`, url: path, name: title, description: desc, inLanguage: lang,
+    isPartOf: { '@id': '/#website' }, publisher: ORG_REF, primaryImageOfPage: { '@type': 'ImageObject', url: img, width: 1200, height: 630 },
+    ...(dated ? { dateModified: LASTMOD } : {}),
+    ...((jsonld || []).some((j) => j && j['@type'] === 'BreadcrumbList') ? { breadcrumb: { '@id': `${path}#breadcrumb` } } : {}),
+    ...(lang === 'ko' ? { speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.answer p'] } } : {}),
+  }];
+  const ld = [...pageLd, ...(jsonld || []).filter(Boolean).map((j) => (j['@type'] === 'BreadcrumbList' ? { ...j, '@id': `${path}#breadcrumb` } : j))].map((j) => absLd(j));
+  return [
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
+    `<title>${esc(title)}</title>`,
+    `<meta name="description" content="${esc(desc)}">`,
+    `<meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}">`,
+    BASE && !noindex ? `<link rel="canonical" href="${BASE}${canon}">` : '',
+    '<meta name="theme-color" content="#2445EC">',
+    noindex || !own ? '' : hreflang(BASE, path),
+    `<meta property="og:type" content="${ogType}">`,
+    '<meta property="og:site_name" content="놀다 NOLDA">',
+    '<meta property="og:locale" content="ko_KR">',
+    `<meta property="og:title" content="${esc(title)}">`,
+    `<meta property="og:description" content="${esc(desc)}">`,
+    `<meta property="og:image" content="${img}">`,
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    `<meta property="og:image:alt" content="${esc(title)}">`,
+    BASE ? `<meta property="og:url" content="${BASE}${canon}">` : '',
+    ogType === 'article' && dated && own ? `<meta property="article:modified_time" content="${LASTMOD}">` : '',
+    '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:image" content="${img}">`,
+    ...verify,
+    '<meta name="application-name" content="놀다">',
+    '<meta name="apple-mobile-web-app-title" content="놀다">',
+    '<meta name="format-detection" content="telephone=no">',
+    '<link rel="icon" href="/favicon.ico" sizes="any">',
+    '<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">',
+    '<link rel="apple-touch-icon" href="/img/icon-180.png">',
+    '<link rel="manifest" href="/manifest.webmanifest">',
+    ...preload.map(([href, media]) => `<link rel="preload" as="image" href="${href}"${media ? ` media="${media}"` : ''} fetchpriority="high">`),
+    `<link rel="stylesheet" href="/css/app.css?v=${VERSION}">`,
+    FONT_TAGS,
+    '<link rel="alternate" type="application/rss+xml" title="놀다 새 글" href="/feed.xml">',
+    ...ld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`),
+  ].filter(Boolean).join('\n');
 }
 
 export function header(active, path = '/') {
@@ -152,7 +199,7 @@ export function footer() {
     </form>
   </div>
   <div><b>게임</b><ul>
-    <li><a href="/games">게임 찾기</a></li><li><a href="/room">TV로 같이하기</a></li><li><a href="/solo">혼자 놀기</a></li><li><a href="/tools">랜덤 도구</a></li><li><a href="/penalty">벌칙 룰렛</a></li><li><a href="/make">우리끼리 퀴즈 만들기</a></li><li><a href="/search">검색</a></li>
+    <li><a href="/games">게임 찾기</a></li><li><a href="/room">TV로 같이하기</a></li><li><a href="/solo">혼자 놀기</a></li><li><a href="/tools">랜덤 도구</a></li><li><a href="/penalty">벌칙 룰렛</a></li><li><a href="/make">우리끼리 퀴즈 만들기</a></li><li><a href="/players">인원별 게임 추천</a></li><li><a href="/list">질문·제시어 모음</a></li><li><a href="/search">검색</a></li>
   </ul></div>
   <div><b>함께</b><ul>
     <li><a href="/planner">모임 플래너</a></li><li><a href="/book">단체 행사 예약</a></li><li><a href="/community">커뮤니티</a></li><li><a href="/rank">랭킹</a></li><li><a href="/level">등급·포인트·뱃지</a></li><li><a href="/guide">모임 꿀팁</a></li><li><a href="/partner">공간 파트너</a></li><li><a href="/about">놀다 소개</a></li>
@@ -171,13 +218,13 @@ export function footer() {
 }
 
 // 사이트형 페이지
-export function sitePage({ path, title, desc, body, active, app, data, noindex, jsonld, ogType }) {
+export function sitePage({ path, title, desc, body, active, app, data, noindex, jsonld, ogType, canonical, pageType, preload, dated }) {
   const full = path === '/' ? title : `${title} · 놀다`;
-  const _h = header(active, path);
+  const _h = header(active, canonical || path);
   return `<!doctype html>
 <html lang="ko">
 <head>
-${headTags({ title: full, desc, path, noindex, jsonld, ogType })}
+${headTags({ title: full, desc, path, noindex, jsonld, ogType, canonical, pageType, preload, dated })}
 </head>
 <body class="site"${app ? ` data-app="${app}"` : ''}>
 ${sprite()}

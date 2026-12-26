@@ -11,6 +11,7 @@ import { initLogin, initJoin, initReset, initMe, initRank, initLevel } from './a
 import { initCommunity, initPost, initWrite, flushPostReward } from './community.js';
 import { initSolo, initSoloIndex } from './solo.js';
 import { initHomeMember, initDetailMember } from './home2.js';
+import { initList } from './list.js';
 import { initTrack, initFav, initSearch, initBook, initPlanner, initMeExtra, initLangNote } from './nolda.js';
 
 Object.assign(PLAYERS, PLAYERS2);
@@ -33,6 +34,7 @@ function boot() {
       initHome();
       initHomeMember();
     }
+    else if (app === 'list') initList();
     else if (app === 'games') initGames();
     else if (app === 'room') initRoom();
     else if (app === 'detail') {

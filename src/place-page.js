@@ -36,5 +36,5 @@ export function placeHtml(p) {
   ${tiles()}
 </div></section>
 ${links.length ? `<section class="sec tight"><div class="wrap mid"><div class="partner-band"><div><h2>매장에 문의하기</h2><p>이용 중 불편한 점이나 궁금한 점은 매장으로 바로 알려 주세요.</p></div><div class="btn-row">${links.join('')}</div></div></div></section>` : ''}`;
-  return sitePage({ path: `/place/${p.slug}`, title: `${p.name} 게임 안내`, desc: `${p.name}에서 바로 하는 파티 게임. 추천 게임, TV 방 게임, 벌칙 룰렛까지 QR 하나로.`, body, active: '', app: 'place', noindex: true });
+  return sitePage({ path: `/place/${p.slug}`, dated: false, title: `${p.name} 게임 안내`, desc: `${p.name}에서 바로 하는 파티 게임. 추천 게임, TV 방 게임, 벌칙 룰렛까지 QR 하나로.`, body, active: '', app: 'place', noindex: true });
 }

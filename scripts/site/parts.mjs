@@ -1,11 +1,13 @@
 // 여러 페이지가 같이 쓰는 조각(서버의 공간 페이지도 씀)
 import { esc, icon } from './layout.mjs';
+import { SITE } from '../../site.config.mjs';
 import { KIND_LABEL, catLabel } from '../../content/catalog.mjs';
+import { gamePath } from '../../content/canon.mjs';
 
 export const gimg = (slug) => `/img/nolda/g/${slug}.webp`;
 export function gcard(g, extra = '') {
   const rel = g.rel.join(' ');
-  return `<a class="gcard" href="/games/${g.slug}" data-slug="${g.slug}" data-cat="${g.cat}" data-min="${g.min}" data-max="${g.max}" data-rel="${rel}" data-mood="${g.mood}" data-kind="${g.play.kind}" data-room="${g.room ? 1 : 0}" data-drink="${g.drink ? 1 : 0}" data-quiet="${g.noise === 'quiet' ? 1 : 0}" data-aud="${(g.aud || []).join(' ')}"${extra}>
+  return `<a class="gcard" href="${gamePath(g.slug)}" data-slug="${g.slug}" data-cat="${g.cat}" data-min="${g.min}" data-max="${g.max}" data-rel="${rel}" data-mood="${g.mood}" data-kind="${g.play.kind}" data-room="${g.room ? 1 : 0}" data-drink="${g.drink ? 1 : 0}" data-quiet="${g.noise === 'quiet' ? 1 : 0}" data-aud="${(g.aud || []).join(' ')}"${extra}>
   <img class="gimg" src="${gimg(g.slug)}" alt="" width="88" height="88" loading="lazy" decoding="async">
   <span class="gbody">
   <span class="gtop"><span class="code">${g.code}</span>${esc(catLabel(g.cat))}</span>
@@ -41,6 +43,15 @@ export const TOOL_TILES = [
   ['/penalty', '벌칙 룰렛', 'bolt'],
 ];
 export const tiles = () => `<div class="tiles">${TOOL_TILES.map(([h, l, ic], i) => `<a class="tile${i === 7 ? ' dark' : ''}" href="${h}">${icon(ic)}<span>${l}</span></a>`).join('')}</div>`;
+
+// 게임 이름과 인원 조건만으로 만드는 비교 표
+export const gameTable = (rows, noteHead = '') =>
+  `<div class="tbl gt"><table><thead><tr><th>게임</th><th>인원</th><th>한 판</th><th>준비물</th>${noteHead ? `<th>${noteHead}</th>` : ''}</tr></thead><tbody>${rows.map(([g, note]) => `<tr><td><a href="${gamePath(g.slug)}"><b>${esc(g.name)}</b></a></td><td>${people(g)}</td><td>${esc(g.time)}</td><td>${esc(g.prep.replace(/\s*\(.*$/, ''))}</td>${noteHead ? `<td>${esc(note || '')}</td>` : ''}</tr>`).join('')}</tbody></table></div>`;
+export const itemListLd = (name, list) => ({ '@context': 'https://schema.org', '@type': 'ItemList', name, numberOfItems: list.length, itemListElement: list.map(([label, url], i) => ({ '@type': 'ListItem', position: i + 1, name: label, url })) });
+export const howtoLd = (name, desc, steps, extra = {}) => ({ '@context': 'https://schema.org', '@type': 'HowTo', name, description: desc, inLanguage: 'ko', ...extra, step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s })) });
+export const webAppLd = (name, desc, path, cat = 'UtilitiesApplication') => ({ '@context': 'https://schema.org', '@type': 'WebApplication', name, description: desc, url: path, applicationCategory: cat, operatingSystem: 'Web browser', browserRequirements: 'JavaScript 필요', inLanguage: 'ko', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' }, publisher: { '@id': '/#organization' } });
+
+export const orgLd = () => ({ '@context': 'https://schema.org', '@type': 'Organization', '@id': '/#organization', name: '놀다 NOLDA', alternateName: ['놀다', 'NOLDA'], legalName: SITE.operator.company, url: '/', logo: { '@type': 'ImageObject', url: '/img/icon-512.png', width: 512, height: 512 }, description: SITE.description, contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: SITE.email, availableLanguage: ['ko', 'en'] }, email: SITE.email, address: { '@type': 'PostalAddress', streetAddress: SITE.operator.address, addressCountry: 'KR' }, founder: { '@type': 'Person', name: SITE.operator.ceo } });
 
 export const RULES5 = [
   ['누구든 패스할 수 있다', '모든 벌칙에 패스권이 붙어요.'],

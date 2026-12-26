@@ -4,7 +4,11 @@ import { SITE } from '../../site.config.mjs';
 import { GAMES, ROOM_GAMES, catLabel } from '../../content/catalog.mjs';
 import { GUIDES } from '../../content/guides.mjs';
 import { SOLO, BADGES, LEVELS } from '../../content/levels.mjs';
-import { crumbs, crumbLd, faqLd, faqHtml, gimg } from './parts.mjs';
+import { crumbs, crumbLd, faqLd, faqHtml, gimg, orgLd } from './parts.mjs';
+import { linkCards } from './pages-seo.mjs';
+import { COLLECTIONS, countOf } from '../../content/collections.mjs';
+import { PLAYERS } from '../../content/players.mjs';
+import { gamePath } from '../../content/canon.mjs';
 import { BOOK_TYPES, BOOK_KINDS } from '../../src/nolda-labels.js';
 
 const compactLite = () => GAMES.map((g) => ({ s: g.slug, n: g.name, c: g.cat, min: g.min, max: g.max, m: g.mins, rel: g.rel, d: g.drink ? 1 : 0, p: g.pop }));
@@ -23,7 +27,7 @@ function book() {
   const body = `${hero('banner-awards', '송년회·워크숍 게임,<br>놀다에 맡기세요', '인원과 날짜만 남기면 행사 성격에 맞는 게임 구성과 진행 방법을 상담해 드려요. 신청만으로는 비용이 생기지 않아요.')}
 <div class="wrap mid">${crumbs(items)}
 <section class="sec tight"><h2 class="slant" style="font-size:28px">이렇게 진행돼요</h2>
-<ol class="steps-line" style="margin-top:14px"><li><b>신청 남기기</b><span>행사 날짜, 인원, 분위기를 적어 주세요.</span></li><li><b>담당자 연락</b><span>남긴 연락처로 필요한 내용을 여쭤봐요.</span></li><li><b>구성 제안</b><span>시간표와 게임, 시상 구성을 정리해 드려요.</span></li><li><b>행사 당일</b><span>QR만 찍으면 다 같이 참여해요.</span></li></ol></section>
+<ol class="steps-line" style="margin-top:14px"><li><b>신청 남기기</b><span>행사 날짜, 인원, 분위기를 적어 주세요.</span></li><li><b>담당자 연락</b><span>남긴 연락처로 필요한 내용을 여쭤봐요.</span></li><li><b>구성 제안</b><span>시간표와 게임, 시상 구성을 정리해 드려요.</span></li><li><b>행사 당일</b><span>큰 화면과 휴대폰으로 함께 참여해요.</span></li></ol></section>
 <section class="sec tight"><h2 class="slant" style="font-size:28px">이런 도움을 드려요</h2>
 <div class="pkgs" style="margin-top:14px">
 <div class="pkg"><h3>게임 구성표</h3><p class="muted">직접 진행하실 때</p><ul><li>행사 성격과 인원에 맞춘 게임 순서</li><li>사회자 진행 멘트와 시간 배분</li><li>TV 방 게임 세팅 안내</li></ul></div>
@@ -55,13 +59,14 @@ function book() {
 <form id="bookc" class="form-grid two" style="margin-top:12px"><div class="field"><label for="c-code">접수번호</label><input id="c-code" name="code" maxlength="8" placeholder="예: K7P2QD" style="text-transform:uppercase"></div><div class="field"><label for="c-tail">연락처 끝 네 자리</label><input id="c-tail" name="tail" maxlength="4" inputmode="numeric" placeholder="전화번호 끝 4자리"></div><button class="btn" type="submit">확인하기</button></form>
 <div id="bookc-out" class="i18n-note" style="margin-top:12px" hidden></div></div></section>
 ${faqHtml(BOOK_FAQ)}
+<section class="sec tight doc"><h2>행사 준비에 도움이 되는 글</h2>${linkCards(['/guide/year-end-party-games', '/guide/new-year-party-games', '/guide/group-recreation-games', '/players/50'])}</section>
 <p class="muted" style="margin-top:18px">공간을 운영하시나요? 매장 전용 게임 페이지는 <a href="/partner">공간 파트너</a>에서 따로 신청해 주세요.</p>
 </div>`;
   return {
     path: '/book',
     html: sitePage({
       path: '/book', title: '단체 행사 게임 진행 예약 — 송년회·워크숍·MT 레크리에이션 상담', desc: '송년회, 워크숍, MT, 동호회 행사에 맞는 게임 구성과 맞춤 퀴즈쇼, 진행자 방문을 상담해 드려요. 인원과 날짜만 남기면 담당자가 연락드려요.', body, active: 'book', app: 'book',
-      jsonld: [crumbLd(items), faqLd(BOOK_FAQ), { '@context': 'https://schema.org', '@type': 'Service', name: '놀다 단체 행사 게임 진행', serviceType: '레크리에이션·행사 게임 진행 상담', provider: { '@type': 'Organization', name: '놀다 NOLDA', legalName: SITE.operator.company }, areaServed: 'KR', description: '송년회·워크숍·MT·동호회 행사 게임 구성, 맞춤 퀴즈쇼, 진행자 방문 상담' }],
+      jsonld: [crumbLd(items), faqLd(BOOK_FAQ), { '@context': 'https://schema.org', '@type': 'Service', name: '놀다 단체 행사 게임 진행', serviceType: '레크리에이션·행사 게임 진행 상담', url: '/book', provider: { '@id': '/#organization' }, areaServed: { '@type': 'Country', name: '대한민국' }, description: '송년회·워크숍·MT·동호회 행사 게임 구성, 맞춤 퀴즈쇼, 진행자 방문 상담' }],
     }),
   };
 }
@@ -73,8 +78,10 @@ const TOOL_ITEMS = [
 ];
 function search() {
   const items = [
-    ...GAMES.map((g) => ({ t: g.name, a: (g.alias || []).join(' '), d: g.oneLine, k: `${catLabel(g.cat)} ${g.min}명 ${g.max}명 ${g.drink ? '술게임' : ''} ${(g.aud || []).join(' ')}`, g: `게임 · ${catLabel(g.cat)}`, h: `/games/${g.slug}`, i: gimg(g.slug), p: g.pop })),
+    ...GAMES.map((g) => ({ t: g.name, a: (g.alias || []).join(' '), d: g.oneLine, k: `${catLabel(g.cat)} ${g.min}명 ${g.max}명 ${g.drink ? '술게임' : ''} ${(g.aud || []).join(' ')}`, g: `게임 · ${catLabel(g.cat)}`, h: gamePath(g.slug), i: gimg(g.slug), p: g.pop })),
     ...GUIDES.map((g) => ({ t: g.title, d: g.desc, k: g.short, g: '모임 꿀팁', h: `/guide/${g.slug}`, i: '', p: 50 })),
+    ...COLLECTIONS.map((c) => ({ t: c.name, d: `${c.title.split(' — ')[1] || ''} · ${countOf(c)}${c.unit}`, k: c.desc, g: '질문·제시어', h: `/list/${c.slug}`, i: '', p: 55 })),
+    ...PLAYERS.map((p) => ({ t: `${p.n}명 게임 추천`, d: p.desc, k: `${p.n}인 ${p.label} 인원`, g: '인원별', h: `/players/${p.n}`, i: '', p: 45 })),
     ...TOOL_ITEMS.map(([h, t, d]) => ({ t, d, g: '도구·메뉴', h, i: '', p: 40 })),
   ];
   const tags = ['술게임', '아이스브레이킹', 'MT', '회식', '커플', '가족', '2명', '단체', '사다리', '룰렛', '퀴즈', 'ㄹㅇ'];
@@ -111,8 +118,9 @@ function planner() {
 <section class="sec tight"><h2 class="slant" style="font-size:26px">진행을 잘하는 세 가지 요령</h2>
 <ul class="tips"><li>처음 5분은 누구나 답할 수 있는 질문 게임으로 시작하세요. 바로 승부 게임을 하면 낯가리는 사람이 빠져요.</li><li>가장 시끄러운 게임은 중간에 두고, 끝은 다 같이 웃으며 정리되는 게임으로 마무리하세요.</li><li>벌칙과 패스권 규칙은 시작 전에 정해 두세요. 끝까지 남는 사람이 많아져요.</li></ul></section>
 ${faqHtml(PLAN_FAQ)}
+<section class="sec tight doc"><h2>진행표와 함께 보면 좋은 글</h2>${linkCards(['/guide/group-recreation-games', '/guide/mt-games', '/players', '/list'])}</section>
 </div>`;
-  return { path: '/planner', html: sitePage({ path: '/planner', title: '모임 플래너 — 모임 진행표·레크리에이션 순서 만들기', desc: 'MT, 회식, 생일파티, 가족 모임에서 무슨 게임을 어떤 순서로 할지 인원과 시간에 맞춰 진행표로 만들어 줘요. 링크 공유와 인쇄도 돼요.', body, active: 'planner', app: 'planner', data: { games: compactLite() }, jsonld: [crumbLd(items), faqLd(PLAN_FAQ)] }) };
+  return { path: '/planner', html: sitePage({ path: '/planner', title: '모임 플래너 — 모임 진행표·레크리에이션 순서 만들기', desc: 'MT, 회식, 생일파티, 가족 모임에서 무슨 게임을 어떤 순서로 할지 인원과 시간에 맞춰 진행표로 만들어 줘요. 링크 공유와 인쇄도 돼요.', body, active: 'planner', app: 'planner', data: { games: compactLite() }, jsonld: [crumbLd(items), { '@context': 'https://schema.org', '@type': 'WebApplication', name: '놀다 모임 플래너', url: '/planner', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' }, publisher: { '@id': '/#organization' } }, faqLd(PLAN_FAQ)] }) };
 }
 
 // ───────── 놀다 소개 ─────────
@@ -131,6 +139,9 @@ function about() {
 <div class="answer"><b>짧게 답하면</b><p>${esc(ABOUT_FAQ[0].a)}</p></div>
 <h2>숫자로 보는 놀다</h2>
 <dl class="facts"><div><dt>게임</dt><dd>${GAMES.length}가지</dd></div><div><dt>TV 방 게임</dt><dd>${ROOM_GAMES.length}종</dd></div><div><dt>혼자 기록 게임</dt><dd>${SOLO.length}종</dd></div><div><dt>지원 언어</dt><dd>4개</dd></div></dl>
+<div class="tbl"><table><tbody><tr><th>공식 이름</th><td>놀다 (영문 NOLDA)</td></tr><tr><th>공식 주소</th><td><a href="/">https://nolda.life</a></td></tr><tr><th>하는 일</th><td>파티·모임·술자리·단체 행사 게임 추천, 규칙 안내, 진행 화면 제공</td></tr><tr><th>이용 요금</th><td>무료. 맞춤 퀴즈 제작과 진행자 방문만 상담 후 비용 안내</td></tr><tr><th>이용 방법</th><td>휴대폰·태블릿·노트북·TV의 웹 브라우저. 앱 설치와 가입 없이 사용</td></tr><tr><th>참여 인원</th><td>방 게임 한 방 20명까지, 화면을 함께 보는 게임은 수백 명까지</td></tr><tr><th>질문·제시어</th><td>${COLLECTIONS.length}가지 주제 ${COLLECTIONS.reduce((s, c) => s + countOf(c), 0).toLocaleString('ko-KR')}개를 <a href="/list">모음 페이지</a>에 공개</td></tr></tbody></table></div>
+<h2>글과 규칙은 이렇게 만들어요</h2>
+<p>게임 규칙과 모임 꿀팁은 놀다 운영팀이 직접 쓰고, 화면에서 실제로 진행되는 방식과 맞는지 확인한 뒤 올려요. 규칙이 바뀌거나 잘못된 내용을 알려 주시면 고치고, 글마다 고친 날을 적어 둬요. 잘못된 곳을 찾으면 페이지 아래 ‘의견 보내기’로 알려 주세요.</p>
 <h2>이렇게 쓰여요</h2>
 <p>단체 행사에서는 OX 퀴즈와 가위바위보 왕처럼 수백 명이 동시에 참여하는 게임을, 친구 모임에서는 라이어 게임과 초성 게임을, 둘이 있을 때는 서로 맞히는 질문 게임을, 혼자 있을 때는 반응속도와 기억력 기록 게임을 골라 쓸 수 있어요. 큰 화면이 있으면 TV에 문제를 띄우고 각자 폰으로 답하는 방 게임도 열 수 있어요.</p>
 <h2>놀면서 쌓이는 재미</h2>
@@ -141,7 +152,7 @@ function about() {
 <p>${esc(SITE.operator.company)} · 대표 ${esc(SITE.operator.ceo)} · 사업자등록번호 ${esc(SITE.operator.bizNo)}<br>${esc(SITE.operator.address)}<br>문의 <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a> · 단체 행사 상담은 <a href="/book">행사 예약</a>에서 신청해 주세요.</p>
 ${faqHtml(ABOUT_FAQ)}
 </article></div>`;
-  return { path: '/about', html: sitePage({ path: '/about', title: '놀다 소개 — 파티·모임 게임 웹 플랫폼 NOLDA', desc: `놀다(NOLDA)는 파티·모임·술자리 게임 ${GAMES.length}가지와 랜덤 도구, TV 방 게임을 설치 없이 쓰는 웹 게임 플랫폼이에요. 운영 정보와 자주 묻는 것.`, body, active: 'about', app: 'about', jsonld: [crumbLd(items), faqLd(ABOUT_FAQ), { '@context': 'https://schema.org', '@type': 'AboutPage', name: '놀다 소개', inLanguage: 'ko' }] }) };
+  return { path: '/about', html: sitePage({ path: '/about', title: '놀다 소개 — 파티·모임 게임 웹 플랫폼 NOLDA', desc: `놀다(NOLDA)는 파티·모임·술자리 게임 ${GAMES.length}가지와 랜덤 도구, TV 방 게임을 설치 없이 쓰는 웹 게임 플랫폼이에요. 운영 정보와 자주 묻는 것.`, body, active: 'about', app: 'about', pageType: 'AboutPage', jsonld: [crumbLd(items), orgLd(), faqLd(ABOUT_FAQ)] }) };
 }
 
 export function noldaPages() {

@@ -200,12 +200,14 @@ export async function seoPane(pane, { api }) {
     <tr><td>대표 주소 고정(site.config.mjs 의 url)</td><td>${ok(s.fixed)} ${esc(s.url)}</td></tr>
     <tr><td>구글 서치 콘솔 소유 확인</td><td>${ok(v.google)}</td></tr>
     <tr><td>네이버 서치어드바이저 소유 확인</td><td>${ok(v.naver)}</td></tr>
+    <tr><td>빙 웹마스터 도구 소유 확인</td><td>${v.bing ? ok(1) : '<span class="tag">구글에서 가져왔다면 비워 둬도 돼요</span>'}</td></tr>
     <tr><td>다음 웹마스터도구 소유 확인</td><td>${ok(v.daum)}</td></tr>
-    <tr><td>사이트맵 주소 수</td><td>${fmt(s.pages)}개 (빌드 ${esc(s.built)})</td></tr>
+    <tr><td>사이트맵 주소 수</td><td>${fmt(s.pages)}개 (마지막으로 바뀐 날 ${esc(s.built)})</td></tr>
   </table><p class="hint">소유 확인 값은 GitHub의 site.config.mjs → verify 에 넣고 저장하면 자동으로 다시 배포돼요.</p></div>
   <div class="panel"><h2>검색엔진에 알리기</h2>
-    <p>새 글이나 게임을 더했으면 아래 버튼으로 네이버와 빙(IndexNow)에 바뀐 주소를 바로 알려요. 하루 한두 번이면 충분해요.</p>
-    <button type="button" class="btn coral" id="inow" style="margin-top:10px">IndexNow로 알리기</button><div id="inow-out" class="hint"></div>
+    <p>글이나 게임을 고쳐 배포하면 한 시간 안에 바뀐 주소만 네이버와 빙(IndexNow)에 자동으로 알려요. 전체 주소를 다시 보내고 싶을 때만 버튼을 누르세요.</p>
+    <p class="hint">${s.last ? `마지막 알림: ${esc(new Date(s.last.ts).toLocaleString('ko-KR'))} · ${fmt(s.last.count)}개 · ${s.last.out.map((x) => `${x.ep.includes('naver') ? '네이버' : 'IndexNow'} ${x.status}`).join(' · ')}` : '아직 알린 기록이 없어요.'}</p>
+    <button type="button" class="btn coral" id="inow" style="margin-top:10px">전체 주소 다시 알리기</button><div id="inow-out" class="hint"></div>
     <ul class="hint" style="margin-top:10px;padding-left:18px;display:grid;gap:4px">
       <li>사이트맵: <a href="/sitemap.xml" target="_blank">${esc(s.url)}/sitemap.xml</a> — 구글·네이버·다음·빙에 한 번씩 제출</li>
       <li>RSS: <a href="/feed.xml" target="_blank">/feed.xml</a> — 네이버 서치어드바이저 ‘RSS 제출’</li>
@@ -213,10 +215,10 @@ export async function seoPane(pane, { api }) {
       <li>IndexNow 키 파일: <a href="/${esc(s.key)}.txt" target="_blank">/${esc(s.key)}.txt</a></li>
     </ul></div>
   <div class="panel wide"><h2>등록 순서(처음 한 번)</h2><ol class="hint" style="padding-left:18px;display:grid;gap:6px">
-    <li><b>구글</b>: search.google.com/search-console → URL 접두어에 사이트 주소 → HTML 태그 방식의 content 값을 verify.google 에 넣기 → 사이트맵 제출</li>
-    <li><b>네이버</b>: searchadvisor.naver.com → 사이트 등록 → HTML 태그 값을 verify.naver 에 넣기 → 요청 → 사이트맵·RSS 제출</li>
-    <li><b>다음</b>: webmaster.daum.net → 사이트 등록 → 인증 값을 verify.daum 에 넣기</li>
-    <li><b>빙</b>: bing.com/webmasters → 구글 서치 콘솔에서 가져오기 (ChatGPT 검색이 빙 색인을 함께 씀)</li>
+    <li><b>구글</b>: search.google.com/search-console → 속성 추가 → 왼쪽 ‘도메인’에 nolda.life 입력 → Cloudflare 로그인으로 확인(또는 TXT 값을 DNS에 추가) → Sitemaps에 sitemap.xml 제출</li>
+    <li><b>빙</b>: bing.com/webmasters → 구글 계정으로 로그인 → ‘Google Search Console에서 가져오기’ (ChatGPT 검색에도 도움이 돼요)</li>
+    <li><b>다음</b>: webmaster.daum.net → 사이트 주소로 PIN 코드 발급 → 받은 ‘#DaumWebMasterTool:…’ 줄을 verify.daum 에 넣기 → 배포 뒤 인증 → 사이트맵·RSS 제출</li>
+    <li><b>네이버</b>: searchadvisor.naver.com → 사이트 등록 → HTML 태그를 verify.naver 에 넣기 → 배포 뒤 소유 확인 → 사이트맵·RSS 제출</li>
   </ol></div></div>`;
   pane.querySelector('#inow').onclick = async () => {
     const out = pane.querySelector('#inow-out');

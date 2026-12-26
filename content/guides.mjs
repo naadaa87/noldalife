@@ -1,6 +1,7 @@
 import { MORE_GUIDES } from './guides-more.mjs';
+import { NEW_GUIDES, EXTRA_FAQ } from './guides-2027.mjs';
 // 모임 꿀팁 — 상황별 가이드 글. games 에 적은 게임은 글 안에 카드로 붙는다.
-export const GUIDES = [
+const BASE = [
   {
     slug: 'mt-games',
     title: 'MT 게임 추천 — 10명 넘는 대학 MT에서 할 게임 순서',
@@ -127,3 +128,4 @@ export const GUIDES = [
   },
   ...MORE_GUIDES,
 ];
+export const GUIDES = [...NEW_GUIDES, ...BASE.map((g) => (EXTRA_FAQ[g.slug] ? { ...g, faq: [...g.faq, ...EXTRA_FAQ[g.slug]], modified: '2026-12-26' } : g))];

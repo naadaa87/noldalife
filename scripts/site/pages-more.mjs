@@ -7,7 +7,9 @@ import { OX_BANK, RIDDLES, BINGO_PROMPTS, FOUR_WORDS, KING_ORDERS, DUO_SYNC } fr
 import { CHOSUNG_BANK, CHOSUNG_TOPICS } from '../../src/content/chosung-bank.js';
 import { GESTURE_BANK, GESTURE_LEVELS } from '../../src/content/gesture-bank.js';
 import { LIAR_WORDS } from '../../src/content/liar-bank.js';
-import { gcard, crumbs, crumbLd, faqLd, faqHtml } from './parts.mjs';
+import { gcard, crumbs, crumbLd, faqLd, faqHtml, itemListLd, howtoLd, webAppLd } from './parts.mjs';
+import { gamePath } from '../../content/canon.mjs';
+import { linkCards } from './pages-seo.mjs';
 
 const H1 = 'font-size:clamp(30px,7vw,44px)';
 const audGames = (id) => GAMES.filter((g) => g.aud.includes(id));
@@ -39,6 +41,12 @@ const AUD_PAGE = {
     faq: [['가입하지 않아도 할 수 있나요?', '네. 가입하지 않으면 기록이 이 기기에만 남고, 로그인하면 랭킹에 오르고 포인트와 뱃지를 받아요.'], ['친구와 같이 할 수도 있나요?', '폰을 돌려 가며 한 번씩 하고 기록을 비교하면 돼요. 10초 맞추기와 반응속도 테스트는 내기 게임으로도 많이 써요.']],
   },
 };
+const AUD_LINKS = {
+  big: ['/players/20', '/players/50', '/guide/group-recreation-games', '/list/ox-quiz-questions'],
+  crew: ['/players/5', '/players/8', '/guide/drinking-games-list', '/list/liar-game-words'],
+  duo: ['/players/2', '/players/4', '/guide/couple-games', '/list/couple-questions'],
+  solo: ['/guide/solo-games', '/list/chosung-quiz', '/list/nonsense-quiz'],
+};
 function audPages() {
   return AUD.map((a) => {
     const meta = AUD_PAGE[a.id];
@@ -52,14 +60,14 @@ function audPages() {
     const body = `<div class="wrap">${crumbs(items)}
   <header class="aud-hero"><span class="eyebrow">${esc(a.people)}</span><h1 class="display" style="${H1}">${esc(a.label)} 게임</h1><p class="lead">${esc(meta.lead)}</p>
     <nav class="aud-tabs">${AUD.map((x) => `<a href="/for/${x.id}"${x.id === a.id ? ' aria-current="page"' : ''}>${esc(x.label)}</a>`).join('')}</nav></header>
-  <section class="flow"><h2>이 순서로 해 보세요</h2><ol>${meta.flow.map(([t, d, slug], i) => `<li><span>${i + 1}</span><b>${esc(t)}</b><p>${esc(d)}</p>${slug ? `<a class="btn sm" href="/games/${slug}">${esc(bySlug[slug].name)} ›</a>` : a.id === 'solo' ? '<a class="btn sm" href="/rank?kind=game">게임별 순위 ›</a>' : '<a class="btn sm" href="/penalty">벌칙 룰렛 ›</a>'}</li>`).join('')}</ol></section>
+  <section class="flow"><h2>이 순서로 해 보세요</h2><ol>${meta.flow.map(([t, d, slug], i) => `<li><span>${i + 1}</span><b>${esc(t)}</b><p>${esc(d)}</p>${slug ? `<a class="btn sm" href="${gamePath(slug)}">${esc(bySlug[slug].name)} ›</a>` : a.id === 'solo' ? '<a class="btn sm" href="/rank?kind=game">게임별 순위 ›</a>' : '<a class="btn sm" href="/penalty">벌칙 룰렛 ›</a>'}</li>`).join('')}</ol></section>
   <p class="result-count">${esc(a.label)} 게임 ${list.length}가지</p>
   ${byCat}
-  <article class="doc" style="max-width:820px">${faqHtml(faq)}</article>
+  <article class="doc" style="max-width:820px">${faqHtml(faq)}<h2>함께 보면 좋은 글</h2>${linkCards(AUD_LINKS[a.id])}</article>
 </div>`;
     return {
       path: `/for/${a.id}`,
-      html: sitePage({ path: `/for/${a.id}`, title: meta.title, desc: `${meta.lead} 놀다의 ${a.label} 게임 ${list.length}가지.`, body, active: 'games', app: 'for', jsonld: [crumbLd(items), faqLd(faq), { '@context': 'https://schema.org', '@type': 'ItemList', name: `${a.label} 게임`, itemListElement: list.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name, url: `/games/${g.slug}` })) }] }),
+      html: sitePage({ path: `/for/${a.id}`, title: meta.title, desc: `${meta.lead} 놀다의 ${a.label} 게임 ${list.length}가지.`, body, active: 'games', app: 'for', jsonld: [crumbLd(items), faqLd(faq), itemListLd(`${a.label} 게임`, list.map((g) => [g.name, gamePath(g.slug)]))], pageType: 'CollectionPage' }),
     };
   });
 }
@@ -90,10 +98,12 @@ function soloPage(g) {
   <div class="answer"><b>짧게 답하면</b><p>${esc(g.short)}</p></div>
   <h2>하는 법</h2><ol class="howto">${g.steps.map((s, i) => `<li data-n="${i + 1}">${esc(s)}</li>`).join('')}</ol>
   <h2>기록을 올리는 요령</h2><ul class="tips">${g.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+  ${g.variants && g.variants.length ? `<h2>이렇게도 즐겨요</h2><ul class="variants">${g.variants.map((v) => `<li><b>${esc(v.t)}</b><span>${esc(v.d)}</span></li>`).join('')}</ul>` : ''}
   ${faqHtml(g.faq)}
+  <p><a href="/games/${g.slug}">${esc(g.name)} 후기 보기 ›</a></p>
   <h2>다른 혼자 하는 게임</h2><div class="gcards">${soloGames().filter((x) => x.slug !== g.slug).slice(0, 6).map((x) => `<a class="gcard" href="/solo/${x.slug}"><span class="gtop"><span class="code">${x.code}</span></span><h3>${esc(x.name)}</h3><p>${esc(x.oneLine)}</p></a>`).join('')}</div>
 </article></div>`;
-  return { path: `/solo/${g.slug}`, html: sitePage({ path: `/solo/${g.slug}`, title: `${g.name} — 바로 하기·순위`, desc: g.short, body, active: 'solo', app: 'solo', data, jsonld: [crumbLd(items), faqLd(g.faq)] }) };
+  return { path: `/solo/${g.slug}`, html: sitePage({ path: `/solo/${g.slug}`, title: `${g.name} — 설치 없이 바로 하기, 전체 순위`, desc: g.short, body, active: 'solo', app: 'solo', data, jsonld: [crumbLd(items), webAppLd(g.name, g.short, `/solo/${g.slug}`, 'GameApplication'), howtoLd(`${g.name} 하는 법`, g.short, g.steps), faqLd(g.faq)] }) };
 }
 
 // ───────── 회원 ─────────

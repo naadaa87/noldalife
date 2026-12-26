@@ -5,6 +5,7 @@ import { bySlug } from '../../content/catalog.mjs';
 import { LANGS, FOREIGN } from '../../content/i18n-core.mjs';
 import { GAMES_I18N, GROUPS, UI, DRINK_GUIDE, ABOUT } from '../../content/i18n.mjs';
 import { crumbLd } from './parts.mjs';
+import { gamePath } from '../../content/canon.mjs';
 
 const PEN = { en: 'Spin a penalty', zh: '转惩罚转盘', ja: '罰ゲームルーレット' };
 const SUFFIX = { en: ' | NOLDA Korean party games', zh: ' | NOLDA 韩国派对游戏', ja: ' | NOLDA 韓国のパーティーゲーム' };
@@ -12,9 +13,9 @@ const gi = (slug, l) => GAMES_I18N[slug][l];
 const img = (slug) => `/img/nolda/g/${slug}.webp`;
 const playHref = (g, l) => `${g.play.href}${g.play.href.includes('?') ? '&' : '?'}lang=${l}`;
 
-function shell(l, { path, title, desc, body, jsonld = [] }) {
+function shell(l, { path, title, desc, body, jsonld = [], preload, pageType, ogType }) {
   const u = UI[l];
-  const head = headTags({ title, desc, path, jsonld })
+  const head = headTags({ title, desc, path, jsonld, lang: LANGS[l].html, preload, pageType, ogType })
     .replace('content="ko_KR"', `content="${LANGS[l].og}"`)
     .replace('<meta property="og:site_name" content="놀다 NOLDA">', '<meta property="og:site_name" content="NOLDA">');
   const nav = u.nav.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('');
@@ -71,8 +72,8 @@ ${section(l, 'solo', u.secSolo, u.secSoloP, `/${l}/solo`)}
   return {
     path,
     html: shell(l, {
-      path, title: `NOLDA — ${u.tagline}`, desc: DRINK_GUIDE[l].desc, body,
-      jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'NOLDA', alternateName: '놀다', inLanguage: LANGS[l].html, description: u.heroP, url: SITE.url ? `${SITE.url}${path}` : undefined }],
+      path, title: `NOLDA — ${u.tagline}`, desc: u.heroP, body, preload: [['/img/nolda/hero-mobile.webp', '(max-width: 819.98px)'], ['/img/nolda/hero-desktop.webp', '(min-width: 820px)']],
+      jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', '@id': '/#website', name: 'NOLDA', alternateName: '놀다', inLanguage: ['ko', 'en', 'zh-Hans', 'ja'], url: '/', publisher: { '@id': '/#organization' } }, { '@context': 'https://schema.org', '@type': 'Organization', '@id': '/#organization', name: 'NOLDA', alternateName: '놀다', legalName: SITE.operator.company, url: '/', logo: '/img/icon-512.png' }],
     }),
   };
 }
@@ -111,13 +112,13 @@ ${tip ? `<div class="answer"><b>${esc(u.tip)}</b><p>${esc(tip)}</p></div>` : ''}
 <p class="i18n-note" style="margin-top:16px">${esc(u.note)}</p>
 <h2>${esc(u.more)}</h2>
 <div class="gcards">${rel.map((s) => card(s, l)).join('')}</div>
-<p style="margin-top:16px"><a href="/games/${slug}" hreflang="ko">${esc(g.name)} (한국어) ›</a></p>
+<p style="margin-top:16px"><a href="${gamePath(slug)}" hreflang="ko">${esc(g.name)} (한국어) ›</a></p>
 </article></div>`;
   return {
     path,
     html: shell(l, {
       path, title: `${name}${l === 'en' ? ': rules & how to play' : l === 'zh' ? '怎么玩？规则说明' : 'のルールと遊び方'}${SUFFIX[l]}`, desc: `${one} ${steps[0]}`, body,
-      jsonld: [crumbLd(items), { '@context': 'https://schema.org', '@type': 'HowTo', name, description: one, inLanguage: LANGS[l].html, image: `${SITE.url || ''}${img(slug)}`, step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s })) }],
+      jsonld: [crumbLd(items), { '@context': 'https://schema.org', '@type': 'HowTo', name, description: one, inLanguage: LANGS[l].html, image: img(slug), step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s })) }, { '@context': 'https://schema.org', '@type': 'Game', name, alternateName: kr, description: one, url: path, image: img(slug), inLanguage: LANGS[l].html, isAccessibleForFree: true, numberOfPlayers: { '@type': 'QuantitativeValue', minValue: g.min, maxValue: g.max } }],
     }),
   };
 }
@@ -142,7 +143,7 @@ ${GROUPS.party.map((s, i) => {
     path,
     html: shell(l, {
       path, title: `${u.guideH}${SUFFIX[l]}`, desc: G.desc, body,
-      jsonld: [crumbLd(items), { '@context': 'https://schema.org', '@type': 'Article', headline: u.guideH, description: G.desc, inLanguage: LANGS[l].html, dateModified: '2026-12-04', author: { '@type': 'Organization', name: 'NOLDA' } }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: G.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
+      jsonld: [crumbLd(items), { '@context': 'https://schema.org', '@type': 'Article', headline: u.guideH, description: G.desc, inLanguage: LANGS[l].html, image: '/img/nolda/banner-community.webp', url: path, datePublished: '2026-12-04', dateModified: '%%LASTMOD%%', author: { '@type': 'Organization', '@id': '/#organization', name: 'NOLDA' }, publisher: { '@id': '/#organization' } }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: G.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
     }),
   };
 }
@@ -155,7 +156,7 @@ function about(l) {
 <div class="wrap mid"><article class="doc article">${ABOUT[l].map((p) => `<p>${esc(p)}</p>`).join('')}
 <h2>${esc(u.foot)}</h2><p>${esc(o.company)} (Blank Inc.) · ${esc(o.ceo)}<br>${esc(o.address)}, Seoul, Republic of Korea<br><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></p>
 <p><a href="/" hreflang="ko">${esc(u.koSite)} ›</a></p></article></div>`;
-  return { path, html: shell(l, { path, title: `${u.aboutH}${SUFFIX[l]}`, desc: ABOUT[l][0], body, jsonld: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: u.aboutH, inLanguage: LANGS[l].html }] }) };
+  return { path, html: shell(l, { path, title: `${u.aboutH}${SUFFIX[l]}`, desc: ABOUT[l][0], body, pageType: 'AboutPage', jsonld: [crumbLd([[`/${l}/`, u.crumbHome], [path, u.aboutH]])] }) };
 }
 
 const LIST_T = {

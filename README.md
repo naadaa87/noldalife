@@ -104,12 +104,32 @@ Workers & Pages → `noldalife` → **Settings** → **Variables and Secrets** �
 
 그 뒤로는 그 계정으로 로그인한 채 `/admin`을 열면 비밀번호 없이 들어갑니다. 게시판만 맡길 사람에게는 **운영진** 역할을 주세요(게시판·신고만 보여요).
 
-### 6. 도메인·검색 등록
+### 6. 도메인과 검색 노출
 
-- `site.config.mjs`의 `url`에 대표 주소(`https://noldalife.….workers.dev` 또는 연결한 도메인)를 적어 커밋하세요. 이 값이 있어야 canonical·hreflang(다국어 짝)·RSS 링크가 절대 주소로 들어갑니다.
-- `verify`에 구글·네이버·다음의 소유 확인 코드를 넣으면 모든 페이지에 확인 태그가 들어갑니다.
-- 제출할 것: 사이트맵 `/sitemap.xml`(다국어 짝·게임 그림 포함), RSS `/feed.xml`(네이버). AI 검색용 요약은 `/llms.txt`, 전체 규칙은 `/llms-full.txt`.
-- 새 게임·글을 더한 뒤에는 관리 화면 **검색 노출** 탭에서 IndexNow 알리기를 누르면 네이버·빙에 바로 알려져요.
+**도메인**
+- 대표 주소는 `https://nolda.life` 입니다. `wrangler.toml`의 `routes`가 배포할 때 DNS와 인증서를 만들고, `site.config.mjs`의 `url`이 canonical·사이트맵·RSS·공유 이미지 주소를 정합니다. 주소를 바꾸려면 두 곳을 함께 고치세요.
+- `www.nolda.life`, 예전 `workers.dev` 주소, `http://`로 들어오면 서버가 같은 경로의 `https://nolda.life`로 넘깁니다(301). 이미 나간 QR과 링크도 그대로 열립니다.
+- 카카오·구글 로그인은 각 콘솔에 `https://nolda.life/auth/kakao/callback`, `https://nolda.life/auth/google/callback`이 등록돼 있어야 합니다.
+
+**검색엔진 등록**
+- `site.config.mjs`의 `verify`에 소유 확인 값을 넣고 커밋하면 1~2분 뒤 반영됩니다. 받은 태그를 통째로 붙여도 됩니다. 다음(`daum`)은 `robots.txt` 끝에 붙습니다.
+- 제출할 주소: 사이트맵 `https://nolda.life/sitemap.xml`, RSS `https://nolda.life/feed.xml`
+- 단계별 안내와 마지막 알림 기록은 관리 화면 **검색 노출** 탭에 있습니다.
+
+**자동으로 되는 것**
+- 내용이 바뀐 페이지만 날짜가 바뀝니다. 기록은 `content/lastmod.json`에 남고 사이트맵·RSS·글의 ‘고친 날’에 쓰입니다.
+- 배포하면 한 시간 안에 바뀐 주소만 네이버와 빙(IndexNow)에 알립니다.
+- 구조화 데이터, 다국어 짝, AI 검색용 요약(`/llms.txt`, `/llms-full.txt`)은 빌드 때 함께 만들어집니다.
+
+**글을 더하려면**
+
+| 무엇 | 파일 | 주소 |
+|---|---|---|
+| 모임 꿀팁 | `content/guides-2027.mjs` | `/guide/…` |
+| 질문·제시어 모음 | `content/collections.mjs` | `/list/…` |
+| 인원별 게임 | `content/players.mjs` | `/players/…` |
+
+새 글의 공유 이미지는 `node scripts/og.mjs`로 만든 뒤 커밋하세요(없으면 기본 이미지가 쓰입니다). `npm test`가 깨진 링크, 겹치는 제목, 잘못된 게임 이름을 찾아 줍니다.
 
 ---
 

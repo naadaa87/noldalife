@@ -11,9 +11,8 @@ import { handleMembers, adminActor, handleAdmin } from './members/api.js';
 import { memberPurge, memberSchema } from './members/db.js';
 import { currentUser } from './members/auth.js';
 import { onRoom } from './members/points.js';
-import { addReservation, myReservations, checkReservation, recordHit, kpi, adminBook, indexNow, noldaPurge, noldaSchema } from './nolda.js';
-import { ALL_ALTS, LANGS } from '../content/i18n-core.mjs';
-import { GAME_META } from './generated/meta.js';
+import { addReservation, myReservations, checkReservation, recordHit, kpi, adminBook, noldaPurge, noldaSchema } from './nolda.js';
+import { canonicalRedirect, withSiteHeaders, sitemapXml, robotsTxt, announce, lastAnnounce } from './seo.js';
 
 function sameKey(a, b) {
   if (typeof a !== 'string' || typeof b !== 'string' || !a || a.length !== b.length) return false;
@@ -44,6 +43,11 @@ async function page(env, request, name) {
   return out;
 }
 
+async function notFound(env, url) {
+  const nf = await env.ASSETS.fetch(new Request(`${url.origin}/404`, { method: 'GET' }));
+  return new Response(nf.body, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } });
+}
+
 async function createRoom(env, { spot = '', label = '', solo = false }) {
   for (let i = 0; i < 25; i++) {
     const code = String(1000 + Math.floor(Math.random() * 9000));
@@ -57,14 +61,20 @@ async function createRoom(env, { spot = '', label = '', solo = false }) {
 }
 
 export default {
-  // 매일 한 번 보관 기간이 지난 기록을 지움 (wrangler.toml 의 crons)
+  // 매시간 실행(wrangler.toml 의 crons): 바뀐 주소를 검색엔진에 알리고, 새벽 4시(한국 시간)에는 보관 기간이 지난 기록을 지움
   async scheduled(event, env, ctx) {
     if (!env.DB) return;
-    ctx.waitUntil(Promise.allSettled([purgeExpired(env), sitePurge(env), memberPurge(env), noldaPurge(env)]));
+    ctx.waitUntil(announce(env).catch((e) => console.log('indexnow', String(e))));
+    if (new Date(event.scheduledTime || Date.now()).getUTCHours() === 19) ctx.waitUntil(Promise.allSettled([purgeExpired(env), sitePurge(env), memberPurge(env), noldaPurge(env)]));
   },
 
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    return canonicalRedirect(request, url) || withSiteHeaders(await handle(request, env, ctx, url), url);
+  },
+};
+
+async function handle(request, env, ctx, url) {
     const path = url.pathname;
 
     try {
@@ -202,29 +212,12 @@ export default {
       m = path.match(/^\/place\/([a-z0-9-]{3,40})\/?$/);
       if (m) {
         const p = await getPlace(env, m[1]).catch(() => null);
-        if (!p) return Response.redirect(`${url.origin}/`, 302);
+        if (!p) return notFound(env, url);
         return html(placeHtml(p));
       }
-      if (path === '/sitemap.xml') {
-        const base = (SITE.url || url.origin).replace(/\/$/, '');
-        const alts = {};
-        for (const set of ALL_ALTS()) for (const p of Object.values(set)) alts[p] = set;
-        const urlTag = (p) => {
-          const a = alts[p];
-          const gm = p.match(/^(?:\/(?:en|zh|ja))?\/games\/([\w-]+)$/);
-          const img = gm && GAME_META[gm[1]] ? `<image:image><image:loc>${base}/img/nolda/g/${gm[1]}.webp</image:loc></image:image>` : '';
-          const hl = a ? Object.entries(a).map(([l, h]) => `<xhtml:link rel="alternate" hreflang="${LANGS[l].html}" href="${base}${h}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${base}${a.ko}"/>` : '';
-          return `<url><loc>${base}${p}</loc><lastmod>${BUILT}</lastmod>${p === '/' ? '<priority>1.0</priority>' : ''}${hl}${img}</url>`;
-        };
-        const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${PAGES.map(urlTag).join('\n')}\n</urlset>`;
-        return text(body, 'application/xml');
-      }
-      if (path === '/robots.txt') {
-        const base = (SITE.url || url.origin).replace(/\/$/, '');
-        const dis = ['/api/', '/admin', '/auth/', '/p/', '/go/', '/me$', '/me/', '/login', '/join', '/reset', '/community/write', '/search?'].map((d) => `Disallow: ${d}`).join('\n');
-        const ai = ['Googlebot', 'Yeti', 'Daumoa', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot'];
-        return text(`# 놀다 NOLDA — 검색엔진과 AI 검색 모두 환영합니다. 게임 규칙 요약은 /llms.txt, 전체는 /llms-full.txt\n${ai.map((a) => `User-agent: ${a}`).join('\n')}\nAllow: /\n${dis}\n\nUser-agent: *\nAllow: /\n${dis}\n\nSitemap: ${base}/sitemap.xml\n`, 'text/plain');
-      }
+      if (path === '/sitemap.xml') return text(sitemapXml(), 'application/xml');
+      if (path === '/robots.txt') return text(robotsTxt(), 'text/plain');
+      if (path === '/rss.xml' || path === '/rss') return Response.redirect(`${url.origin}/feed.xml`, 301);
       if (path.startsWith('/api/admin/')) {
         if (!env.DB) return json({ error: 'D1 저장소가 연결되지 않았어요.' }, 503);
         // 로그인한 운영진의 쿠키를 다른 사이트가 몰래 쓰지 못하게
@@ -252,9 +245,9 @@ export default {
           const r = await adminBook(request, env, url, actor, sub);
           if (r) return json(r.err ? { error: r.err } : r, r.err ? 400 : 200);
         }
-        if (sub === 'seo') return json({ url: SITE.url || url.origin, fixed: !!SITE.url, verify: SITE.verify, pages: PAGES.length, built: BUILT, key: SITE.indexNowKey });
+        if (sub === 'seo') return json({ url: SITE.url || url.origin, fixed: !!SITE.url, verify: SITE.verify, pages: PAGES.length, built: BUILT, key: SITE.indexNowKey, last: await lastAnnounce(env) });
         if (sub === 'indexnow' && request.method === 'POST') {
-          const r = await indexNow(env, url);
+          const r = await announce(env, { all: true });
           return json(r.err ? { error: r.err } : r, r.err ? 400 : 200);
         }
         if (sub === 'summary') return json(await adminSummary(env));
@@ -281,13 +274,11 @@ export default {
       if (path.startsWith('/api/')) return json({ error: 'not found' }, 404);
       const res = await env.ASSETS.fetch(request);
       if (res.status === 404 && request.method === 'GET') {
-        const nf = await env.ASSETS.fetch(new Request(`${url.origin}/404`, { method: 'GET' }));
-        return new Response(nf.body, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } });
+        return notFound(env, url);
       }
       return res;
     } catch (err) {
       console.log('error', path, String(err && err.stack ? err.stack : err));
       return json({ error: '잠시 문제가 생겼어요. 다시 시도해 주세요.' }, 500);
     }
-  },
-};
+}
