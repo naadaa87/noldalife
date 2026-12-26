@@ -5,8 +5,8 @@ export const SITE = {
   nameEn: 'NOLDA',
   description:
     '놀다(NOLDA)는 파티·모임·술자리 게임을 한곳에 모은 웹 게임 플랫폼이에요. 단체 행사부터 친구 모임, 커플·가족, 혼자 있을 때까지 몇 명인지, 어떤 사이인지만 고르면 할 게임을 골라 주고 규칙과 진행, 벌칙까지 화면이 맡아요. 설치도 가입도 없이 바로 시작해요.',
-  // 정식 도메인을 연결하면 적어 주세요. 예: 'https://noldalife.com' (비워 두면 주소를 자동으로 씁니다)
-  url: 'https://noldalife.naadaa87.workers.dev',
+  // 대표 주소. canonical·사이트맵·RSS·공유 이미지·구조화 데이터가 모두 이 주소를 씁니다.
+  url: 'https://nolda.life',
   email: 'spaceblank0100@gmail.com',
   // 운영자 정보(푸터·약관·개인정보 처리방침에 표시)
   operator: {
