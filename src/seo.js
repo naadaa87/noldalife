@@ -27,6 +27,9 @@ export function withSiteHeaders(res, url) {
   const out = new Response(res.body, res);
   if (url.hostname === HOST) out.headers.set('strict-transport-security', 'max-age=15552000');
   else if (/\.workers\.dev$/.test(url.hostname)) out.headers.set('x-robots-tag', 'noindex');
+  // 한글이 깨지지 않게 글자 방식을 밝힌다(정적 파일은 배포 환경에서 이 표시가 빠진다)
+  const type = out.headers.get('content-type') || '';
+  if (/^(text\/(html|plain)|application\/xml)$/i.test(type.trim())) out.headers.set('content-type', `${type.trim()}; charset=utf-8`);
   out.headers.set('x-content-type-options', 'nosniff');
   out.headers.set('referrer-policy', 'strict-origin-when-cross-origin');
   return out;

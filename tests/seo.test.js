@@ -25,6 +25,7 @@ test('대표 주소가 아닌 곳으로 들어오면 nolda.life 로 넘긴다', 
 });
 test('응답 머리말: 대표 주소는 HSTS, 예전 주소는 색인 금지', () => {
   assert.ok(withSiteHeaders(new Response('a'), new URL('https://nolda.life/')).headers.get('strict-transport-security'));
+  assert.equal(withSiteHeaders(new Response('a', { headers: { 'content-type': 'text/plain' } }), new URL('https://nolda.life/llms.txt')).headers.get('content-type'), 'text/plain; charset=utf-8');
   assert.equal(withSiteHeaders(new Response('a'), new URL('https://noldalife.x.workers.dev/api/x')).headers.get('x-robots-tag'), 'noindex');
 });
 test('사이트맵: 모든 주소가 대표 주소이고, 색인할 수 있고, 자기 자신을 대표로 가리킨다', () => {
