@@ -18,7 +18,7 @@ export const SITE = {
   // 검색 엔진 소유 확인 값. 각 사이트에서 받은 <meta …> 태그를 통째로 붙여도 되고, content 값만 넣어도 됩니다.
   //   google 구글 서치 콘솔 / naver 네이버 서치어드바이저 / bing 빙 웹마스터 도구
   //   daum   다음 웹마스터도구에서 받은 '#DaumWebMasterTool:…' 줄(robots.txt 끝에 자동으로 붙습니다)
-  verify: { google: '', naver: '', bing: '', daum: '' },
+  verify: { google: 'NWQJefzbT08Lh-2iv7eAOfTjFTGQE_87Te41YRxnc4A', naver: '', bing: 'BB1935EA7E3DF89AE563A8741F8649C0', daum: '' },
   // IndexNow(네이버·빙 새 주소 알림) 확인 키 — 공개돼도 되는 값
   indexNowKey: 'f44d9cb232e1800d7837577fb7abfae0',
   // 정책 시행일
