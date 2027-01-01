@@ -3,6 +3,7 @@ import { esc, icon, sitePage, appPage } from './layout.mjs';
 import { SITE } from '../../site.config.mjs';
 import { GAMES, CATS, AUD, bySlug, catLabel } from '../../content/catalog.mjs';
 import { LEVELS, RULES, BADGES, BOARDS, SOLO, MISSIONS } from '../../content/levels.mjs';
+import { BOMB_TOPICS, FIVE_SEC, SIMON_CMDS, GATHER_CONDS, PITCH_WORDS, SECRET_MISSIONS, TREASURE, PROVERBS, PROVERB_PACKS, CAPITALS, CAPITAL_PACKS, EMOJI_QUIZ, EMOJI_PACKS } from '../../content/data-2027.mjs';
 import { OX_BANK, RIDDLES, BINGO_PROMPTS, FOUR_WORDS, KING_ORDERS, DUO_SYNC } from '../../content/more-data.mjs';
 import { CHOSUNG_BANK, CHOSUNG_TOPICS } from '../../src/content/chosung-bank.js';
 import { GESTURE_BANK, GESTURE_LEVELS } from '../../src/content/gesture-bank.js';
@@ -201,6 +202,18 @@ function goMore() {
   helper('king', 'king', { orders: KING_ORDERS });
   helper('duo-sync', 'duo-sync', { items: DUO_SYNC });
   helper('draw-quiz', 'draw-quiz', { words: LIAR_WORDS.map((w) => w.word) });
+  // 2027.01
+  for (const s of ['updown', 'cham', 'highlow', 'blue-white', 'omok', 'connect4', 'tictactoe', 'duel', 'tap-war']) helper(s, s);
+  helper('topic-bomb', 'topic-bomb', { topics: BOMB_TOPICS });
+  helper('five-sec', 'five-sec', { topics: FIVE_SEC });
+  helper('simon-says', 'simon-says', { cmds: SIMON_CMDS });
+  helper('gather', 'gather', { conds: GATHER_CONDS });
+  helper('pitch', 'pitch', { words: PITCH_WORDS });
+  helper('secret-mission', 'secret-mission', { missions: SECRET_MISSIONS });
+  helper('treasure', 'treasure', { items: TREASURE });
+  helper('proverb', 'pack-quiz', { items: PROVERBS, packs: PROVERB_PACKS, tail: '…', hint: '한 사람이 앞부분을 읽으면 먼저 손 든 사람이 뒷부분을 말해요.' });
+  helper('capital', 'pack-quiz', { items: CAPITALS, packs: CAPITAL_PACKS, hint: '진행자가 문제를 읽고, 먼저 손 든 사람이 답해요.' });
+  helper('emoji-quiz', 'pack-quiz', { items: EMOJI_QUIZ, packs: EMOJI_PACKS, big: true, hint: '이모지를 보고 무엇을 뜻하는지 먼저 외쳐요. 큰 화면에 띄우면 더 좋아요.' });
   return out;
 }
 

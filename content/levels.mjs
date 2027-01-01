@@ -111,6 +111,13 @@ export const SOLO = [
   { id: 'digits', name: '숫자 기억', unit: '자리', better: 'high', min: 0, max: 30, fmt: 'digits' },
   { id: 'mole', name: '두더지 잡기', unit: '마리', better: 'high', min: 0, max: 120, fmt: 'mole' },
   { id: 'chosung-solo', name: '초성 타임어택', unit: '개', better: 'high', min: 0, max: 80, fmt: 'count' },
+  { id: '2048', name: '2048', unit: '점', better: 'high', min: 0, max: 400000, fmt: 'score' },
+  { id: 'mines', name: '지뢰찾기', unit: '초', better: 'low', min: 3000, max: 3600000, fmt: 'sec1' },
+  { id: 'aim', name: '과녁 맞히기', unit: '초', better: 'low', min: 5000, max: 300000, fmt: 'sec2' },
+  { id: 'simon', name: '순서 기억', unit: '단계', better: 'high', min: 0, max: 100, fmt: 'stage' },
+  { id: 'puzzle8', name: '숫자 퍼즐', unit: '초', better: 'low', min: 2000, max: 1800000, fmt: 'sec1' },
+  { id: 'tap10', name: '10초 연타', unit: '번', better: 'high', min: 0, max: 250, fmt: 'taps' },
+  { id: 'dodge', name: '피하기 게임', unit: '초', better: 'high', min: 0, max: 1800000, fmt: 'sec1' },
 ];
 export const soloById = Object.fromEntries(SOLO.map((s) => [s.id, s]));
 export function fmtScore(id, v) {
@@ -125,6 +132,8 @@ export function fmtScore(id, v) {
     case 'stage': return `${v}단계`;
     case 'digits': return `${v}자리`;
     case 'mole': return `${v}마리`;
+    case 'score': return `${Number(v).toLocaleString('ko-KR')}점`;
+    case 'taps': return `${v}번`;
     default: return `${v}개`;
   }
 }

@@ -7,7 +7,7 @@ export const LANGS = {
 };
 export const FOREIGN = ['en', 'zh', 'ja'];
 // 외국어 상세 페이지가 있는 게임(외국인에게 많이 찾는 한국 모임 게임 + 말이 필요 없는 게임)
-export const I18N_SLUGS = ['369', 'br31', 'bunny', 'strawberry', 'apt', 'subway', 'death', 'zero', 'nunchi', 'fold', 'king', 'truth-or-mission', 'never', 'balance', 'liar', 'mafia', 'yut', 'rps-king', 'ladder', 'roulette', 'bottle', 'pick', 'reaction', 'order25', 'memory', 'timing10', 'oddcolor'];
+export const I18N_SLUGS = ['369', 'br31', 'bunny', 'strawberry', 'apt', 'subway', 'death', 'zero', 'nunchi', 'fold', 'king', 'truth-or-mission', 'never', 'balance', 'liar', 'mafia', 'yut', 'rps-king', 'ladder', 'roulette', 'bottle', 'pick', 'reaction', 'order25', 'memory', 'timing10', 'oddcolor', 'mukjjippa', '007bang', 'cham', 'dice', 'coin', 'race', 'crocodile', 'omok', 'connect4', '2048', 'mines'];
 import { gamePath } from './canon.mjs';
 // 페이지 짝: [한국어, 외국어 경로(언어 코드 없이)]
 const PAIRS = [

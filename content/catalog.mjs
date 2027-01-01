@@ -4,6 +4,7 @@
 // play.kind: tool(랜덤 도구) cards(카드 넘기기) helper(진행 도우미) room(방 게임) rules(규칙만) solo(혼자 기록 도전)
 // aud: big(단체·행사) crew(친구·소모임) duo(커플·가족) solo(혼자) — 적지 않으면 인원과 사이로 자동 분류
 import { MORE_GAMES, SOLO_GAMES } from './catalog-more.mjs';
+import { GAMES_2027, SOLO_2027 } from './catalog-2027.mjs';
 
 export const CATS = [
   { id: 'R', label: '랜덤·복불복', desc: '누가 걸릴지, 누가 먼저 할지 정할 때' },
@@ -555,7 +556,7 @@ const AUD_FIX = {
   liar: ['crew'], mafia: ['crew', 'big'], spy: ['crew'], telepathy: ['crew', 'duo'],
   'quiz-show': ['big', 'crew', 'duo'], 'our-quiz': ['crew', 'big', 'duo'], 'song-chosung': ['crew', 'duo'], relay: ['crew', 'duo'], 'star-quiz': ['crew', 'duo'], awards: ['crew', 'big'],
 };
-export const GAMES = [...BASE_GAMES.map((g) => ({ ...g, aud: g.aud || AUD_FIX[g.slug] || ['crew'] })), ...MORE_GAMES, ...SOLO_GAMES];
+export const GAMES = [...BASE_GAMES.map((g) => ({ ...g, aud: g.aud || AUD_FIX[g.slug] || ['crew'] })), ...MORE_GAMES, ...GAMES_2027, ...SOLO_GAMES, ...SOLO_2027];
 
 export const bySlug = Object.fromEntries(GAMES.map((g) => [g.slug, g]));
 export const catLabel = (id) => (CATS.find((c) => c.id === id) || {}).label || '';

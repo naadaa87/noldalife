@@ -134,11 +134,12 @@ export function initHome() {
 // ───────── 게임 찾기 필터 ─────────
 export function initGames() {
   const cards = $$('.gcard[data-slug]');
-  const f = { n: 0, kind: new Set(), rel: new Set(), mood: new Set(), cat: new Set(), quiet: new Set(), aud: new Set() };
+  const f = { n: 0, kind: new Set(), rel: new Set(), mood: new Set(), cat: new Set(), quiet: new Set(), aud: new Set(), fresh: new Set() };
   const q = new URLSearchParams(location.search);
   if (q.get('cat')) f.cat.add(q.get('cat'));
   if (q.get('rel')) f.rel.add(q.get('rel'));
   if (q.get('aud')) f.aud.add(q.get('aud'));
+  if (q.get('new')) f.fresh.add('1');
   const nOut = $('#f-n');
   $$('[data-f]').forEach((b) => {
     if (f[b.dataset.f] && f[b.dataset.f].has && f[b.dataset.f].has(b.dataset.v)) b.setAttribute('aria-pressed', 'true');
@@ -167,6 +168,7 @@ export function initGames() {
     if (f.rel.size && ![...f.rel].some((r) => d.rel.split(' ').includes(r))) return false;
     if (f.mood.size && !(f.mood.has(d.mood) || d.mood === 'both')) return false;
     if (f.quiet.size && d.quiet !== '1') return false;
+    if (f.fresh.size && d.fresh !== '1') return false;
     if (f.kind.size) {
       const one = ['tool', 'cards', 'helper', 'rules', 'solo'].includes(d.kind);
       const room = d.room === '1' || d.kind === 'room';

@@ -2,6 +2,7 @@
 // 넣지 않는 것: 외모·몸매 평가, 몸에 닿는 미션, 특정인 망신 주기, 정치·종교, 과음을 부추기는 말
 
 import { MORE_DECKS } from './more-data.mjs';
+import { DECKS_2027 } from './data-2027.mjs';
 
 const lines = (lv, text) => text.trim().split('\n').map((t) => ({ t: t.trim(), lv })).filter((x) => x.t);
 
@@ -449,4 +450,5 @@ export const DECKS = {
   forbidden: { title: '금지어 게임', piles: [{ id: 'q', label: '금지 규칙', items: FORBIDDEN }], timer: true },
   telepathy: { title: '텔레파시 게임', piles: [{ id: 'q', label: '주제', items: TELEPATHY }], timer: 10 },
   ...MORE_DECKS,
+  ...DECKS_2027,
 };

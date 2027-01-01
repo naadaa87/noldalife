@@ -51,6 +51,8 @@ const HOME_FAQ = [
 function home() {
   const popular = [...GAMES].filter((g) => g.cat !== 'R' && g.cat !== 'M').sort((a, b) => b.pop - a.pop).slice(0, 8);
   const audN = (id) => GAMES.filter((g) => g.aud.includes(id)).length;
+  const fresh = GAMES.filter((g) => g.added);
+  const freshPick = ['race', 'crocodile', 'omok', 'five-sec', '2048', 'emoji-quiz', 'duel', 'secret-mission'].map((s) => bySlug[s]);
   const body = `
 <section class="nhero"><div class="wrap">
   <div class="nhero-panel">
@@ -121,6 +123,11 @@ function home() {
 <section class="sec tight"><div class="wrap">
   <div class="sec-h"><div><h2>요즘 많이 하는 게임</h2><p>규칙은 30초면 읽고, 진행은 화면이 맡아요.</p></div><a class="more" href="/games">게임 ${GAMES.length}가지 ›</a></div>
   <div class="gcards">${popular.map((g) => gcard(g)).join('')}</div>
+</div></section>
+
+<section class="sec tight"><div class="wrap">
+  <div class="sec-h"><div><h2>새로 나온 게임</h2><p>내기 도구, 둘이서 두는 판 게임, 혼자 하는 퍼즐까지 ${fresh.length}가지를 더했어요.</p></div><a class="more" href="/games?new=1">새 게임 모두 보기 ›</a></div>
+  <div class="gcards">${freshPick.map((g) => gcard(g)).join('')}</div>
 </div></section>
 
 <section class="sec tight"><div class="wrap">
@@ -199,6 +206,7 @@ function gamesIndex() {
     <button class="chip" type="button" data-f="kind" data-v="one" aria-pressed="false">폰 하나로</button>
     <button class="chip" type="button" data-f="kind" data-v="room" aria-pressed="false">각자 폰(방 게임)</button>
     <button class="chip" type="button" data-f="quiet" data-v="1" aria-pressed="false">조용히 가능</button>
+    <button class="chip" type="button" data-f="fresh" data-v="1" aria-pressed="false">새로 나온 게임</button>
   </div>
   <div class="frow"><span class="lbl">누구랑</span>${AUD.map((a) => `<button class="chip" type="button" data-f="aud" data-v="${a.id}" aria-pressed="false">${a.label}</button>`).join('')}</div>
   <div class="frow"><span class="lbl">사이</span>${REL.map((r) => `<button class="chip" type="button" data-f="rel" data-v="${r.id}" aria-pressed="false">${r.label}</button>`).join('')}
@@ -303,10 +311,15 @@ const TOOLS = [
   { slug: 'order', game: 'order' },
   { slug: 'draw', game: 'lucky-draw' },
   { slug: 'yut', game: 'yut' },
+  { slug: 'dice', game: 'dice' },
+  { slug: 'coin', game: 'coin' },
+  { slug: 'race', game: 'race' },
+  { slug: 'crocodile', game: 'crocodile' },
+  { slug: 'manito', game: 'manito' },
   { slug: 'timer', name: '타이머', short: '게임 제한 시간을 크게 보여 주는 타이머예요. 끝나면 소리와 진동으로 알려 줘요.', one: '라운드 시간을 크게, 끝나면 소리로', icon: 'timer' },
   { slug: 'score', name: '점수판', short: '팀이나 사람별 점수를 크게 띄워 두는 점수판이에요. 이름을 바꾸고 + − 로 점수를 매겨요.', one: '팀·사람별 점수를 크게', icon: 'score' },
 ];
-const TOOL_ICON = { ladder: 'ladder', roulette: 'wheel', pick: 'ticket', finger: 'finger', bottle: 'bottle', team: 'team', order: 'order', timer: 'timer', score: 'score', draw: 'ticket', yut: 'dice' };
+const TOOL_ICON = { ladder: 'ladder', roulette: 'wheel', pick: 'ticket', finger: 'finger', bottle: 'bottle', team: 'team', order: 'order', timer: 'timer', score: 'score', draw: 'ticket', yut: 'dice', dice: 'dice', coin: 'star', race: 'bolt', crocodile: 'heart', manito: 'crown' };
 
 function toolsIndex() {
   const cards = TOOLS.map((t) => {
@@ -321,7 +334,7 @@ function toolsIndex() {
 }
 
 const TOOL_TITLE = {
-  ladder: '사다리타기 — 2명부터 30명까지, 온라인 사다리 게임', roulette: '룰렛 돌리기 — 항목을 직접 적는 온라인 돌림판', pick: '제비뽑기·폭탄 돌리기 — 휴대폰으로 하는 복불복', finger: '손가락 터치 뽑기 — 화면에 손가락 올려 한 명 뽑기', bottle: '병 돌리기 — 휴대폰 화면으로 돌리는 병', team: '팀 나누기 — 랜덤 조 짜기, 이름만 넣으면 끝', order: '순서 정하기 — 발표·게임 순서 랜덤 뽑기', draw: '행운 번호 추첨 — 경품 추첨용 랜덤 번호 뽑기', yut: '윷 던지기 — 윷 없이 휴대폰으로 하는 윷놀이', timer: '타이머 — 큰 글씨로 보는 온라인 타이머', score: '점수판 — 팀별 점수를 크게 띄우는 온라인 점수판',
+  ladder: '사다리타기 — 2명부터 30명까지, 온라인 사다리 게임', roulette: '룰렛 돌리기 — 항목을 직접 적는 온라인 돌림판', pick: '제비뽑기·폭탄 돌리기 — 휴대폰으로 하는 복불복', finger: '손가락 터치 뽑기 — 화면에 손가락 올려 한 명 뽑기', bottle: '병 돌리기 — 휴대폰 화면으로 돌리는 병', team: '팀 나누기 — 랜덤 조 짜기, 이름만 넣으면 끝', order: '순서 정하기 — 발표·게임 순서 랜덤 뽑기', draw: '행운 번호 추첨 — 경품 추첨용 랜덤 번호 뽑기', yut: '윷 던지기 — 윷 없이 휴대폰으로 하는 윷놀이', dice: '주사위 굴리기 — 온라인 주사위 1개부터 6개까지', coin: '동전 던지기 — 앞면 뒷면 정하기, 온라인 동전', race: '달리기 경주 — 이름 넣고 달리는 랜덤 내기 게임', crocodile: '악어 이빨 게임 — 휴대폰으로 하는 복불복 이빨 누르기', manito: '마니또 뽑기 — 겹치지 않게 정하는 비밀 친구·선물 교환', timer: '타이머 — 큰 글씨로 보는 온라인 타이머', score: '점수판 — 팀별 점수를 크게 띄우는 온라인 점수판',
 };
 const TOOL_EXTRA = {
   timer: { steps: ['30초부터 5분까지 자주 쓰는 시간을 고르고, 필요하면 10초씩 늘리거나 줄여요.', '시작을 누르면 남은 시간이 크게 보여요. 진행 중에도 10초를 더하거나 뺄 수 있어요.', '5초 남았을 때부터 소리가 나고, 끝나면 소리와 진동으로 알려 줘요.'], faq: [{ q: '타이머 소리가 안 나요.', a: '휴대폰이 무음이거나 미디어 음량이 꺼져 있는지 확인해 보세요. 타이머가 도는 동안에는 다른 앱으로 넘어가지 말고 화면을 켜 두세요.' }] },

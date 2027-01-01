@@ -136,13 +136,69 @@ export const GAMES_I18N = {
     zh: ['找不同颜色', '다른 색 찾기', '找出颜色稍微不同的那一格，每一关都更难。', ['点颜色不同的那一格。', '每过一关格子变多，色差变小。', '三十秒内通过的关数是纪录，点错扣两秒。'], ''],
     ja: ['違う色さがし', '다른 색 찾기', '少しだけ色が違う1マスを探すゲーム。レベルが上がるほど難しく。', ['色が違う1マスをタップします。', 'レベルごとにマスが増え、色の差が小さくなります。', '30秒でクリアしたレベル数が記録。間違えると2秒減ります。'], ''],
   },
+  // ── 2027.01 ──
+  mukjjippa: {
+    en: ['Muk-jji-ppa', '묵찌빠 · muk-jji-ppa', 'Rock-paper-scissors with an attacker: make your opponent throw the same hand as you and you win.', ['Play rock-paper-scissors once. The winner becomes the attacker. (Muk = rock, jji = scissors, ppa = paper.)', 'The attacker shouts “muk!”, “jji!” or “ppa!” while changing hands; the defender throws at the same beat.', 'Same hand: the attacker wins. Different hands: whoever wins that throw becomes the new attacker.'], 'As attacker, call the hand your opponent just threw — people often forget to change.'],
+    zh: ['拳剪布进攻战（Muk-jji-ppa）', '묵찌빠 · muk-jji-ppa', '带进攻权的石头剪刀布：让对方出和你一样的手势就赢。', ['先猜一次拳，赢的人获得进攻权。（묵=石头，찌=剪刀，빠=布）', '进攻方边喊“묵！”“찌！”“빠！”边换手势，防守方同时出拳。', '两人手势相同，进攻方获胜；不同就按这一拳的胜负换进攻权。'], '进攻时喊对方刚出的手势，对方常常来不及换。'],
+    ja: ['ムッチッパ', '묵찌빠 · ムッチッパ', '攻撃権つきのじゃんけん。相手に自分と同じ手を出させたら勝ち。', ['まず普通にじゃんけん。勝った人が攻撃側になります（ムク=グー、チ=チョキ、パ=パー）。', '攻撃側が「ムク！」「チ！」「パ！」と言いながら手を変え、守備側も同じ拍で手を出します。', '同じ手なら攻撃側の勝ち。違う手ならその勝ち負けで攻撃権が移ります。'], '攻撃のときは相手が今出した手を言うと、変え忘れて引っかかりやすいです。'],
+  },
+  '007bang': {
+    en: ['007 Bang', '공공칠빵 · gong-gong-chil-ppang', 'Point and say “zero”, “zero”, “seven”, then “bang!” — and the people next to the target must react.', ['One player points at someone and says “gong” (zero). That person points at another and says “gong”, then the next says “chil” (seven).', 'The fourth player shoots someone with a finger gun: “ppang!” (bang).', 'The person shot stays still; the two people beside them raise both hands and shout “eu-ak!”. Anyone who slips loses.'], 'The most common mistake: the person who was shot reacts instead of their neighbours.'],
+    zh: ['007砰', '공공칠빵 · gong-gong-chil-ppang', '依次指人喊“零”“零”“七”，第四个人“砰！”，被打中者两边的人要做反应。', ['第一个人指着某人喊“공（零）”，被指的人再指别人喊“공”，下一个喊“칠（七）”。', '第四个人用手指枪指向某人喊“빵（砰）！”。', '被打中的人不动，左右两边的人举起双手喊“啊！”。反应错或慢了的人输。'], '最常见的错误是被打中的人自己喊了出来。'],
+    ja: ['007バン', '공공칠빵 · コンコンチルパン', '指さしながら「ゼロ」「ゼロ」「セブン」、最後に「バン！」。撃たれた人の両隣が反応するゲーム。', ['最初の人が誰かを指して「コン（0）」、指された人が別の人を指して「コン」、次の人が「チル（7）」。', '4人目が指鉄砲で誰かを撃って「パン！（バン）」。', '撃たれた人は動かず、両隣の人が両手を挙げて「うわっ！」。間違えた人の負けです。'], 'いちばん多いミスは、撃たれた本人が反応してしまうことです。'],
+  },
+  cham: {
+    en: ['Cham Cham Cham', '참참참 · cham-cham-cham', 'On the third “cham!”, turn your head — if it matches the arrow, you lose.', ['Everyone faces the screen.', 'The screen counts “cham, cham, cham!” and shows an arrow left or right.', 'Turn your head on the third beat. Same direction as the arrow means you are out.'], 'Works for two people or a whole hall watching one big screen.'],
+    zh: ['参参参（Cham Cham Cham）', '참참참 · cham-cham-cham', '喊到第三声“참！”时转头，和箭头同方向就输。', ['所有人正对屏幕。', '屏幕喊“참、참、참！”并显示向左或向右的箭头。', '在第三拍转头，和箭头方向相同的人出局。'], '两个人能玩，整个会场看着大屏幕也能玩。'],
+    ja: ['チャムチャムチャム（あっち向いてホイ）', '참참참 · チャムチャムチャム', '3回目の「チャム！」で顔を向け、矢印と同じ方向なら負け。', ['全員が画面を正面から見ます。', '画面が「チャム、チャム、チャム！」と数えて左右の矢印を出します。', '3拍目で顔を向け、矢印と同じ方向だった人の負けです。'], '日本の「あっち向いてホイ」とほぼ同じ。2人でも大人数でも遊べます。'],
+  },
+  dice: {
+    en: ['Dice Roller', '주사위 굴리기', 'Roll one to six dice on your phone — tap or shake.', ['Choose how many dice to roll.', 'Tap “roll” or shake the phone.', 'The faces and the total appear, with past rolls listed below.'], ''],
+    zh: ['掷骰子', '주사위 굴리기', '在手机上掷1到6个骰子，点一下或摇一摇。', ['选择骰子个数。', '点“掷”或摇动手机。', '显示点数和总和，下方保留之前的结果。'], ''],
+    ja: ['サイコロ', '주사위 굴리기', 'スマホでサイコロを1〜6個。タップか振るだけ。', ['サイコロの数を選びます。', '「振る」を押すかスマホを振ります。', '出た目と合計が表示され、下に履歴が残ります。'], ''],
+  },
+  coin: {
+    en: ['Coin Flip', '동전 던지기', 'Heads or tails — or write your own two options on the coin.', ['Keep heads and tails, or type two choices.', 'Tap “flip”.', 'The coin spins and lands; the tally is kept below.'], ''],
+    zh: ['抛硬币', '동전 던지기', '正面还是反面，也可以在硬币两面写上自己的选项。', ['用正面和反面，或输入两个选项。', '点“抛”。', '硬币旋转后落下，下方记录次数。'], ''],
+    ja: ['コイントス', '동전 던지기', '表か裏か。コインの両面に好きな選択肢を書くこともできます。', ['表・裏のまま、または選択肢を2つ入力します。', '「投げる」を押します。', 'コインが回って止まり、下に回数が残ります。'], ''],
+  },
+  race: {
+    en: ['Random Race', '달리기 경주', 'Type in names and watch them race — last place takes the penalty.', ['Enter two to ten names.', 'Tap “start”. Every runner’s speed changes at random along the way.', 'The finishing order is the result.'], 'Put it on a TV and cheer like a sports day.'],
+    zh: ['随机赛跑', '달리기 경주', '输入名字看他们赛跑，最后一名受罚。', ['输入2到10个名字。', '点“出发”，每位选手的速度途中随机变化。', '到达终点的顺序就是结果。'], '投到电视上，像运动会一样加油。'],
+    ja: ['ランダムかけっこ', '달리기 경주', '名前を入れるとレースが始まり、最下位が罰ゲーム。', ['2〜10人の名前を入れます。', '「スタート」を押すと、それぞれの速さが途中でランダムに変わります。', 'ゴールした順番が結果です。'], 'テレビに映して運動会のように応援しましょう。'],
+  },
+  crocodile: {
+    en: ['Crocodile Teeth', '악어 이빨', 'Take turns pressing a tooth. Press the wrong one and the crocodile snaps.', ['Put the phone in the middle and take turns pressing one tooth.', 'Safe teeth go down and the turn passes.', 'Whoever presses the hidden tooth makes the crocodile bite — and takes the penalty.'], ''],
+    zh: ['鳄鱼拔牙', '악어 이빨', '轮流按一颗牙，按到隐藏的那颗鳄鱼就咬下来。', ['把手机放在中间，轮流按一颗牙。', '安全的牙会缩进去，轮到下一个人。', '按到隐藏的牙，鳄鱼合嘴，那个人受罚。'], ''],
+    ja: ['ワニの歯', '악어 이빨', '順番に歯を1本ずつ押し、ハズレを押すとワニがガブリ。', ['スマホを真ん中に置き、順番に歯を1本押します。', 'セーフの歯は引っ込み、次の人の番です。', '隠れたハズレの歯を押した人が罰ゲームです。'], ''],
+  },
+  omok: {
+    en: ['Omok (Five in a Row)', '오목 · o-mok', 'Gomoku for two on one phone: first to line up five stones wins.', ['Black goes first; take turns tapping to place a stone.', 'Block your opponent when they reach four.', 'Five in a row — across, down or diagonally — wins.'], ''],
+    zh: ['五子棋', '오목 · o-mok', '一部手机两人对下，先连成五子者胜。', ['黑棋先下，轮流点击落子。', '对方连成四子时要堵住。', '横、竖、斜任意方向连成五子获胜。'], ''],
+    ja: ['五目並べ（オモク）', '오목 · オモク', 'スマホ1台で二人対戦。先に5つ並べた人の勝ち。', ['黒が先手。交互にタップして石を置きます。', '相手が4つ並べたら必ず止めます。', '縦・横・斜めのどれかで5つ並べたら勝ちです。'], ''],
+  },
+  connect4: {
+    en: ['Four in a Row', '사목 · sa-mok', 'Drop discs into a column and connect four before your opponent does.', ['Take turns choosing a column; the disc drops to the lowest empty spot.', 'Block three in a row before it becomes four.', 'Four in a line in any direction wins.'], ''],
+    zh: ['四子连珠', '사목 · sa-mok', '把棋子投入竖列，比对手先连成四子。', ['轮流选择一列，棋子落到最下面的空位。', '对方连成三子时要堵住。', '任意方向连成四子获胜。'], ''],
+    ja: ['四目並べ', '사목 · サモク', '列を選んで駒を落とし、先に4つ並べた人の勝ち。', ['交互に列を選ぶと、駒がいちばん下の空きに落ちます。', '相手が3つ並べたら4つ目を止めます。', 'どの方向でも4つ並べたら勝ちです。'], ''],
+  },
+  2048: {
+    en: ['2048', '2048', 'Slide the tiles and merge matching numbers to reach 2048.', ['Swipe in any direction; every tile slides that way.', 'Two tiles with the same number merge into one and add to your score.', 'The game ends when no move is left. Your score is the record.'], ''],
+    zh: ['2048', '2048', '滑动方块，合并相同数字，目标是2048。', ['向任意方向滑动，所有方块都会朝那个方向移动。', '相同数字相撞会合并，并加到得分里。', '无法再移动时结束，得分就是纪录。'], ''],
+    ja: ['2048', '2048', 'タイルをスライドして同じ数字を合体、2048を目指すパズル。', ['好きな方向にスワイプすると、全部のタイルがその方向へ動きます。', '同じ数字がぶつかると合体して得点になります。', '動かせなくなったら終了。得点が記録です。'], ''],
+  },
+  mines: {
+    en: ['Minesweeper', '지뢰찾기', 'Open every safe square on a 9×9 board without touching the ten mines.', ['Tap a square to open it. A number shows how many mines touch it.', 'Switch on flag mode to mark squares you think are mines.', 'Open all safe squares to win; your time is the record.'], ''],
+    zh: ['扫雷', '지뢰찾기', '在9×9的棋盘上避开十颗雷，打开所有安全格。', ['点击格子打开，数字表示周围有几颗雷。', '打开旗子模式可以标记你认为是雷的格子。', '打开全部安全格即获胜，用时就是纪录。'], ''],
+    ja: ['マインスイーパー', '지뢰찾기', '9×9の盤で地雷10個を避けて安全なマスを全部開けるパズル。', ['マスをタップして開けます。数字は周りにある地雷の数です。', '旗モードにすると地雷だと思うマスに印を付けられます。', '安全なマスを全部開けたらクリア。タイムが記録です。'], ''],
+  },
 };
 
 // 묶음: 외국어 페이지에서 어떤 게임을 어디에 보여 줄지
 export const GROUPS = {
-  party: ['369', 'br31', 'apt', 'bunny', 'strawberry', 'subway', 'death', 'zero', 'nunchi', 'fold', 'king', 'truth-or-mission', 'never', 'balance', 'liar', 'mafia', 'yut', 'rps-king'],
-  tools: ['ladder', 'roulette', 'bottle', 'pick'],
-  solo: ['reaction', 'order25', 'memory', 'timing10', 'oddcolor'],
+  party: ['369', 'br31', 'apt', 'bunny', 'strawberry', 'subway', 'death', 'zero', 'nunchi', 'fold', 'king', 'truth-or-mission', 'never', 'balance', 'liar', 'mafia', 'yut', 'rps-king', 'mukjjippa', '007bang', 'cham'],
+  tools: ['ladder', 'roulette', 'bottle', 'pick', 'dice', 'coin', 'race', 'crocodile', 'omok', 'connect4'],
+  solo: ['reaction', 'order25', 'memory', 'timing10', 'oddcolor', '2048', 'mines'],
 };
 
 // 화면 글
@@ -197,21 +253,21 @@ export const UI = {
 // 한국 술자리 게임 안내(외국어) — 소개, 술자리 예절, 자주 묻는 것
 export const DRINK_GUIDE = {
   en: {
-    desc: 'Rules for 18 Korean party and drinking games — 369, Baskin Robbins 31, the APT. game, Bunny Bunny, the nunchi game and more — plus drinking etiquette for your first Korean night out.',
+    desc: 'Rules for 21 Korean party and drinking games — 369, Baskin Robbins 31, the APT. game, Bunny Bunny, the nunchi game and more — plus drinking etiquette for your first Korean night out.',
     intro: ['Korean nights out run on games. At university MTs, company dinners and late-night pocha tables, someone will start a chant and everyone joins in — and the person who slips up takes a small penalty. You do not need to speak Korean to play most of them; the rhythm, the counting and the laughing are universal.', 'Below are the games you are most likely to meet, with the Korean name so you can recognize it when someone shouts it. Penalties do not have to be drinks: a silly pose, a song line or a compliment works just as well.'],
     etiquetteH: 'Korean drinking etiquette in 30 seconds',
     etiquette: ['Pour for others, not yourself — and hold the bottle with two hands when pouring for someone older.', 'When an older person pours for you, hold your glass with both hands.', 'Turning your head slightly away when you drink in front of elders is polite, not required among friends.', '“Geonbae!” means cheers. “One shot” is a suggestion, never an obligation — saying “I’ll pass” is fine.'],
     faq: [['Do I have to drink to play?', 'No. Every game here works with non-alcoholic penalties, and NOLDA’s default penalties contain no drinking at all.'], ['Which game is easiest for foreigners?', 'Baskin Robbins 31, the APT. game and Rock-Paper-Scissors King — they rely on numbers and hand moves, not Korean words.'], ['What is the APT. game?', 'A hand-stacking game where everyone piles hands in the middle and counts floors; it inspired the 2024 hit song “APT.”']],
   },
   zh: {
-    desc: '18款韩国派对·酒桌游戏的规则：369、31冰淇淋、公寓游戏（APT.）、兔子兔子、看眼色游戏等，以及第一次参加韩国酒局要知道的酒桌礼仪。',
+    desc: '21款韩国派对·酒桌游戏的规则：369、31冰淇淋、公寓游戏（APT.）、兔子兔子、看眼色游戏等，以及第一次参加韩国酒局要知道的酒桌礼仪。',
     intro: ['韩国的聚会离不开游戏。大学MT、公司聚餐、深夜路边摊，总会有人带头喊口号，大家跟着一起玩，出错的人接受小小的惩罚。大部分游戏不会韩语也能玩，节奏、数数和笑声是相通的。', '下面整理了最常遇到的游戏，并附上韩语名称，有人喊出来时你就能认出来。惩罚不一定是喝酒，做个搞笑动作、唱一句歌、说一句夸奖都可以。'],
     etiquetteH: '30秒了解韩国酒桌礼仪',
     etiquette: ['给别人倒酒，不给自己倒；给长辈倒酒时双手拿瓶。', '长辈给你倒酒时，用双手扶着酒杯。', '在长辈面前喝酒时稍微侧过头是礼貌，朋友之间不必。', '“건배（干杯）”就是干杯。“一口干”只是提议，说“我就不喝了”也完全没问题。'],
     faq: [['不喝酒也能玩吗？', '可以。这里的所有游戏都能用不喝酒的惩罚，NOLDA的默认惩罚完全不含喝酒。'], ['外国人最容易上手的是哪个？', '数到31、公寓游戏和石头剪刀布之王，靠的是数字和手势，不需要韩语。'], ['公寓游戏（APT.）是什么？', '大家把手叠在中间数楼层的游戏，2024年的热门歌曲《APT.》就是从这里得到灵感的。']],
   },
   ja: {
-    desc: '369、サーティワン、アパートゲーム（APT.）、バニーバニー、ヌンチゲームなど韓国のパーティー・飲み会ゲーム18種のルールと、はじめての韓国の飲み会で知っておきたいマナー。',
+    desc: '369、サーティワン、アパートゲーム（APT.）、バニーバニー、ヌンチゲームなど韓国のパーティー・飲み会ゲーム21種のルールと、はじめての韓国の飲み会で知っておきたいマナー。',
     intro: ['韓国の飲み会や集まりにはゲームがつきものです。大学のMT、会社の飲み会、深夜のポチャで誰かが掛け声を始めると全員が乗ってきて、間違えた人がちょっとした罰ゲームを受けます。ほとんどのゲームは韓国語ができなくても遊べます。リズムと数字と笑いは万国共通です。', 'よく出会うゲームを韓国語の名前と一緒にまとめました。誰かが叫んだらすぐわかるはずです。罰ゲームはお酒でなくても大丈夫。変顔、歌のワンフレーズ、ほめ言葉でも十分盛り上がります。'],
     etiquetteH: '30秒でわかる韓国の飲み会マナー',
     etiquette: ['お酒は自分ではなく相手に注ぎます。目上の人に注ぐときは両手で瓶を持ちます。', '目上の人に注いでもらうときは両手でグラスを持ちます。', '目上の人の前で飲むときは少し顔を横に向けるのが礼儀。友だち同士なら気にしなくて大丈夫です。', '「コンベ」は乾杯のこと。「ワンショット」は提案であって義務ではありません。「パスします」で大丈夫です。'],
@@ -220,7 +276,7 @@ export const DRINK_GUIDE = {
 };
 
 export const ABOUT = {
-  en: ['NOLDA (놀다, “to play” in Korean) is a web platform of party games for every kind of get-together — from company events of hundreds to a quiet evening for two. Pick how many people and what kind of group, and NOLDA suggests a game, explains the rules and runs it on screen.', 'Everything is free and runs in the browser. Penalties are alcohol-free by default and anyone can pass at any time. The full Korean site has 69 games, a TV mode where everyone plays on their own phone, a community board and weekly rankings.'],
-  zh: ['NOLDA（놀다，韩语意为“玩”）是一个网页派对游戏平台，适合从几百人的公司活动到两个人的安静夜晚。选好人数和关系，NOLDA就会推荐游戏、讲解规则并在屏幕上帮你主持。', '所有功能免费，在浏览器里就能用。默认惩罚不含酒，任何人随时都可以跳过。韩语完整版有69款游戏、大家用各自手机参加的电视模式、社区和每周排行榜。'],
-  ja: ['NOLDA（놀다、韓国語で「遊ぶ」）は、数百人の会社イベントから二人の静かな夜まで、あらゆる集まりのためのウェブのパーティーゲームプラットフォームです。人数と関係を選ぶと、ゲームをおすすめし、ルールを説明し、画面で進行まで手伝います。', 'すべて無料で、ブラウザだけで使えます。罰ゲームは基本的にお酒なしで、誰でもいつでもパスできます。韓国語の完全版には69種類のゲーム、各自のスマホで参加するテレビモード、コミュニティ、週間ランキングがあります。'],
+  en: ['NOLDA (놀다, “to play” in Korean) is a web platform of party games for every kind of get-together — from company events of hundreds to a quiet evening for two. Pick how many people and what kind of group, and NOLDA suggests a game, explains the rules and runs it on screen.', 'Everything is free and runs in the browser. Penalties are alcohol-free by default and anyone can pass at any time. The full Korean site has over 100 games, a TV mode where everyone plays on their own phone, a community board and weekly rankings.'],
+  zh: ['NOLDA（놀다，韩语意为“玩”）是一个网页派对游戏平台，适合从几百人的公司活动到两个人的安静夜晚。选好人数和关系，NOLDA就会推荐游戏、讲解规则并在屏幕上帮你主持。', '所有功能免费，在浏览器里就能用。默认惩罚不含酒，任何人随时都可以跳过。韩语完整版有100多款游戏、大家用各自手机参加的电视模式、社区和每周排行榜。'],
+  ja: ['NOLDA（놀다、韓国語で「遊ぶ」）は、数百人の会社イベントから二人の静かな夜まで、あらゆる集まりのためのウェブのパーティーゲームプラットフォームです。人数と関係を選ぶと、ゲームをおすすめし、ルールを説明し、画面で進行まで手伝います。', 'すべて無料で、ブラウザだけで使えます。罰ゲームは基本的にお酒なしで、誰でもいつでもパスできます。韓国語の完全版には100種類以上のゲーム、各自のスマホで参加するテレビモード、コミュニティ、週間ランキングがあります。'],
 };

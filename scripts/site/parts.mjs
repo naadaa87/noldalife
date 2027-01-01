@@ -7,10 +7,10 @@ import { gamePath } from '../../content/canon.mjs';
 export const gimg = (slug) => `/img/nolda/g/${slug}.webp`;
 export function gcard(g, extra = '') {
   const rel = g.rel.join(' ');
-  return `<a class="gcard" href="${gamePath(g.slug)}" data-slug="${g.slug}" data-cat="${g.cat}" data-min="${g.min}" data-max="${g.max}" data-rel="${rel}" data-mood="${g.mood}" data-kind="${g.play.kind}" data-room="${g.room ? 1 : 0}" data-drink="${g.drink ? 1 : 0}" data-quiet="${g.noise === 'quiet' ? 1 : 0}" data-aud="${(g.aud || []).join(' ')}"${extra}>
+  return `<a class="gcard" href="${gamePath(g.slug)}" data-slug="${g.slug}" data-fresh="${g.added ? 1 : 0}" data-cat="${g.cat}" data-min="${g.min}" data-max="${g.max}" data-rel="${rel}" data-mood="${g.mood}" data-kind="${g.play.kind}" data-room="${g.room ? 1 : 0}" data-drink="${g.drink ? 1 : 0}" data-quiet="${g.noise === 'quiet' ? 1 : 0}" data-aud="${(g.aud || []).join(' ')}"${extra}>
   <img class="gimg" src="${gimg(g.slug)}" alt="" width="88" height="88" loading="lazy" decoding="async">
   <span class="gbody">
-  <span class="gtop"><span class="code">${g.code}</span>${esc(catLabel(g.cat))}</span>
+  <span class="gtop"><span class="code">${g.code}</span>${esc(catLabel(g.cat))}${g.added ? ' <span class="pill new">NEW</span>' : ''}</span>
   <h3>${esc(g.name)}</h3>
   <p>${esc(g.oneLine)}</p>
   <span class="gmeta"><span class="pill">${g.min === g.max ? `${g.min}명` : `${g.min}~${g.max}명`}</span><span class="pill">${esc(g.time)}</span>${g.room ? '<span class="pill coral">각자 폰 버전</span>' : `<span class="pill">${esc(KIND_LABEL[g.play.kind])}</span>`}</span>

@@ -38,7 +38,7 @@ await build({
 });
 
 // 2) 사이트 화면용 스타일 네 개를 하나로 묶어 줄인다(요청 수를 줄여 첫 화면을 빠르게)
-const css = ['base', 'pan', 'pan2', 'nolda', 'seo'].map((f) => fs.readFileSync(`${PUB}/css/${f}.css`, 'utf8')).join('\n');
+const css = ['base', 'pan', 'pan2', 'nolda', 'seo', 'play3'].map((f) => fs.readFileSync(`${PUB}/css/${f}.css`, 'utf8')).join('\n');
 fs.writeFileSync(`${PUB}/css/app.css`, (await transform(css, { loader: 'css', minify: true, target: ['chrome80', 'safari13'], charset: 'utf8' })).code);
 
 // 3) 파일 내용으로 버전을 정한다. 내용이 같으면 버전도 같아서 브라우저 캐시를 그대로 쓴다.

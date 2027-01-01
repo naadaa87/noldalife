@@ -7,6 +7,7 @@ import { GESTURE_BANK, GESTURE_LEVELS } from '../src/content/gesture-bank.js';
 import { LIAR_TOPICS, LIAR_WORDS } from '../src/content/liar-bank.js';
 import { DECKS } from './decks.mjs';
 import { PENALTIES } from './penalties.mjs';
+import { COLLECTIONS_2027 } from './collections-2027.mjs';
 import { OX_BANK, RIDDLES, BINGO_PROMPTS, FOUR_WORDS, KING_ORDERS, DUO_SYNC } from './more-data.mjs';
 
 const U = '2026-12-26';
@@ -274,6 +275,7 @@ export const COLLECTIONS = [
     ],
     related: ['icebreaking-questions', 'balance-game-questions', 'ox-quiz-questions'],
   },
+  ...COLLECTIONS_2027,
 ];
 export const colBySlug = Object.fromEntries(COLLECTIONS.map((c) => [c.slug, c]));
 export const countOf = (c) => c.sections.reduce((n, s) => n + s.items.length, 0);

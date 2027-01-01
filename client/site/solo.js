@@ -4,7 +4,7 @@ import { api, me, reportSolo, avatar } from './api.js';
 import { soloById, fmtScore } from '../../content/levels.mjs';
 import { chosung } from '../../src/games/chosung-check.js';
 
-const R = () => document.getElementById('solo');
+export const R = () => document.getElementById('solo');
 let gid = '';
 
 // 줄어드는 시간 막대. cut(ms) 로 벌점 시간을 뺄 수 있다.
@@ -31,7 +31,7 @@ function clock(sec, onEnd) {
 }
 const hud = (label) => `<div class="s-hud"><span>${label} <b id="s-score">0</b></span><span><b id="s-time">-</b>초</span></div><div class="timer-bar"><i id="s-bar" style="transform-origin:left"></i></div>`;
 
-function intro(html, start, label = '시작') {
+export function intro(html, start, label = '시작') {
   const s = soloById[gid];
   const mine = store.get(`pan.solo.${gid}`, null);
   R().innerHTML = `<div class="panel s-intro">${html}${mine != null ? `<p class="muted">내 최고 기록 <b>${esc(fmtScore(gid, mine))}</b></p>` : ''}<button class="btn coral big" id="s-go">${label}</button></div>`;
@@ -42,7 +42,7 @@ function intro(html, start, label = '시작') {
   void s;
 }
 
-async function done(score, extra = '', { submit = true } = {}) {
+export async function done(score, extra = '', { submit = true } = {}) {
   const s = soloById[gid];
   const prev = store.get(`pan.solo.${gid}`, null);
   const better = prev == null || (s.better === 'low' ? score < prev : score > prev);
@@ -497,7 +497,7 @@ function chosungSolo() {
   });
 }
 
-const GAMES = { reaction, order25, memory, timing10, baseball, math: mathGame, oddcolor, stroop, digits, mole, 'chosung-solo': chosungSolo };
+export const GAMES = { reaction, order25, memory, timing10, baseball, math: mathGame, oddcolor, stroop, digits, mole, 'chosung-solo': chosungSolo };
 
 export function initSolo() {
   const root = R();

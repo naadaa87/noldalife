@@ -5,6 +5,9 @@ import { initHome, initGames, initRoom, initDetail, initPartner, initFeedback } 
 import { initTool } from './tools.js';
 import { PLAYERS } from './go.js';
 import { PLAYERS2, TOOLS2 } from './go2.js';
+import { PLAYERS3, TOOLS3 } from './go3.js';
+import { SOLO2 } from './solo2.js';
+import { GAMES as SOLO_ENGINES } from './solo.js';
 import { TOOLS } from './tools.js';
 import { initMember } from './api.js';
 import { initLogin, initJoin, initReset, initMe, initRank, initLevel } from './account.js';
@@ -14,8 +17,9 @@ import { initHomeMember, initDetailMember } from './home2.js';
 import { initList } from './list.js';
 import { initTrack, initFav, initSearch, initBook, initPlanner, initMeExtra, initLangNote } from './nolda.js';
 
-Object.assign(PLAYERS, PLAYERS2);
-Object.assign(TOOLS, TOOLS2);
+Object.assign(PLAYERS, PLAYERS2, PLAYERS3);
+Object.assign(TOOLS, TOOLS2, TOOLS3);
+Object.assign(SOLO_ENGINES, SOLO2);
 const PAGES = { search: initSearch, book: initBook, planner: initPlanner, login: initLogin, join: initJoin, reset: initReset, me: initMe, rank: initRank, level: initLevel, community: initCommunity, 'com-post': initPost, 'com-write': initWrite, solo: initSolo, 'solo-index': initSoloIndex };
 
 function boot() {
